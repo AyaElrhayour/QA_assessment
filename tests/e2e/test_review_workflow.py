@@ -34,6 +34,14 @@ def test_create_case_from_report(page: Page, reviewer):
     case = api_case(reviewer, case_id)
     assert (case["receipt_date"], case["reporter_type"], case["patient_age"]) == ("2026-03-14", 1, 54)
     assert api_events(case) == ui_events
+    expected = {
+        "Severe headache": {"serious": False, "onset_date": "2026-03-10"},
+        "Blurred vision": {"serious": False, "onset_date": "2026-03-11"},
+    }
+    assert {e["term"]: {"serious": e["serious"], "onset_date": e["onset_date"]}
+            for e in ui_events.values()} == expected
+    assert {e["term"]: {"serious": bool(e["serious"]), "onset_date": e["onset_date"]}
+            for e in case["events"]} == expected
     api_by_term = {e["term"]: e for e in case["events"]}
     assert set(api_by_term) == set(by_term)
     for term, (rid, ui) in by_term.items():
@@ -53,12 +61,11 @@ def test_edit_scalar_survives_reload(page: Page, reviewer, seed_case):
     assert rp.save() == 200
     rp.reload_and_open(case_id)
 
-    assert rp.scalars()["patient_age"] == "61"
-    assert rp.scalars()["receipt_date"] == "2025-01-10"
+    assert rp.scalars() == {"receipt_date": "2025-01-10", "reporter_type": "1", "patient_age": "61"}
     assert rp.events() == before
     case = api_case(reviewer, case_id)
     assert case["patient_age"] == 61
-    assert case["receipt_date"] == "2025-01-10"
+    assert (case["receipt_date"], case["reporter_type"]) == ("2025-01-10", 1)
     assert api_events(case) == before
 
 

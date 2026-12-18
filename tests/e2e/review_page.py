@@ -43,9 +43,9 @@ class ReviewPage:
             if not rid:
                 continue
             out[int(rid)] = {
-                "term": row.get_by_label("Reported Term").input_value(),
-                "serious": row.get_by_label("Serious").is_checked(),
-                "onset_date": row.get_by_label("Onset Date").input_value() or None,
+                "term": row.get_by_label("Reported Term", exact=True).input_value(),
+                "serious": row.get_by_label("Serious", exact=True).is_checked(),
+                "onset_date": row.get_by_label("Onset Date", exact=True).input_value() or None,
             }
         return out
 
@@ -58,17 +58,17 @@ class ReviewPage:
     def add_event(self, term: str, serious: bool, onset: str | None):
         self.page.locator("#add-event").click()
         row = self.page.locator("#events tbody tr").last
-        row.get_by_label("Reported Term").fill(term)
-        row.get_by_label("Serious").set_checked(serious)
+        row.get_by_label("Reported Term", exact=True).fill(term)
+        row.get_by_label("Serious", exact=True).set_checked(serious)
         if onset:
-            row.get_by_label("Onset Date").fill(onset)
+            row.get_by_label("Onset Date", exact=True).fill(onset)
 
     def edit_event(self, record_id: int, *, term=None, serious=None):
         row = self._row(record_id)
         if term is not None:
-            row.get_by_label("Reported Term").fill(term)
+            row.get_by_label("Reported Term", exact=True).fill(term)
         if serious is not None:
-            row.get_by_label("Serious").set_checked(serious)
+            row.get_by_label("Serious", exact=True).set_checked(serious)
 
     def delete_event(self, record_id: int):
         row = self._row(record_id)
