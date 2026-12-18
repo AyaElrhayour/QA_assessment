@@ -172,17 +172,11 @@ def update_case(conn: sqlite3.Connection, case_id: str, patch: CasePatch) -> Non
 
     if patch.events is not None or patch.deleted_record_ids:
         _save_events(conn, case_id, current["events"], patch.events or [], patch.deleted_record_ids)
-        conn.execute(
-            "UPDATE cases SET receipt_date = ?, reporter_type = ?, confidence = ?, updated_at = ? "
-            "WHERE case_id = ?",
-            (_iso(receipt), str(reporter), json.dumps(confidence), _now(), case_id),
-        )
-    else:
-        conn.execute(
-            "UPDATE cases SET receipt_date = ?, reporter_type = ?, patient_age = ?, confidence = ?, "
-            "updated_at = ? WHERE case_id = ?",
-            (_iso(receipt), str(reporter), age, json.dumps(confidence), _now(), case_id),
-        )
+    conn.execute(
+        "UPDATE cases SET receipt_date = ?, reporter_type = ?, patient_age = ?, confidence = ?, "
+        "updated_at = ? WHERE case_id = ?",
+        (_iso(receipt), str(reporter), age, json.dumps(confidence), _now(), case_id),
+    )
 
 
 def _save_events(conn, case_id: str, existing: list[dict], events: list[EventIn], deleted: list[int]) -> None:

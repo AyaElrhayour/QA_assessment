@@ -1,7 +1,7 @@
 """Event patch semantics: edits, deletes and adds touch only the rows they name."""
 
 from tests.support.db import case_row, event_rows
-from tests.support.defects import known_defect
+from tests.support.defects import fixed_defect, known_defect
 
 THREE_EVENTS = [
     {"term": "Headache", "serious": False, "onset_date": "2025-01-05"},
@@ -154,7 +154,7 @@ def test_delete_and_edit_keeps_rows_by_id(seed_case, reviewer, db_path):
     assert b not in event_rows(db_path, case_id)
 
 
-@known_defect("F-04")
+@fixed_defect("F-04")
 def test_age_saved_with_event_change(seed_case, reviewer, db_path):
     case = seed_case()
     case_id = case["case_id"]

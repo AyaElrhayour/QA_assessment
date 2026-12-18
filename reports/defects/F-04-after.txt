@@ -1,0 +1,21 @@
+commit: ae5cfb534d5c5a25030b4eb8aeee36ba2a5d94b1
+command: .venv/bin/python -m pytest --runxfail --finding F-04 -p no:cacheprovider -rA -v 
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python
+rootdir: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, playwright-0.10.0
+collecting ... collected 152 items / 150 deselected / 2 selected
+
+tests/integration/api/test_patch_events.py::test_age_saved_with_event_change PASSED [ 50%]
+tests/integration/storage/test_cases_module.py::test_module_age_saved_with_event_change PASSED [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/integration/api/test_patch_events.py::test_age_saved_with_event_change
+PASSED tests/integration/storage/test_cases_module.py::test_module_age_saved_with_event_change
+====================== 2 passed, 150 deselected in 0.89s =======================
+
+pytest exit code: 0

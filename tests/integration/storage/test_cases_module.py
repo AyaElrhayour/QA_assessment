@@ -7,7 +7,7 @@ import pytest
 import minicase.cases as cases
 import minicase.db
 from minicase.models import CasePatch, EventIn, SeedCase
-from tests.support.defects import known_defect
+from tests.support.defects import fixed_defect, known_defect
 
 
 @pytest.fixture
@@ -59,7 +59,7 @@ def test_module_delete_and_edit_keeps_rows_by_id(conn):
     assert got == {a: seeded[a], c: ("Rash, generalised", True, "2025-01-07")}
 
 
-@known_defect("F-04")
+@fixed_defect("F-04")
 def test_module_age_saved_with_event_change(conn):
     case_id, *_ = _seed(conn)
     new = EventIn(term="Dizziness", serious=False, onset_date="2025-01-09")
