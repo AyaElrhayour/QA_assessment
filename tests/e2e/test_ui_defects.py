@@ -81,7 +81,7 @@ def test_unknown_serious_not_saved_as_false(page: Page, reviewer):
         expect(rp.message()).to_contain_text("serious")
 
 
-@known_defect("F-13")
+@fixed_defect("F-13")
 def test_failed_create_shows_error(page: Page):
     rp = ReviewPage(page)
     rp.goto()
@@ -91,7 +91,7 @@ def test_failed_create_shows_error(page: Page):
     expect(page.locator("#extract-result")).to_contain_text("failed")
 
 
-@known_defect("F-13")
+@fixed_defect("F-13")
 def test_double_click_creates_one_case(page: Page, reviewer):
     rp = ReviewPage(page)
     rp.goto()

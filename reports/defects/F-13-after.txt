@@ -1,0 +1,21 @@
+commit: 0ff586d7a8de14b11b894fd0f2d0cd2cf72f5b22
+command: .venv/bin/python -m pytest --runxfail --finding F-13 -p no:cacheprovider -rA -v 
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python
+rootdir: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, playwright-0.10.0
+collecting ... collected 157 items / 155 deselected / 2 selected
+
+tests/e2e/test_ui_defects.py::test_failed_create_shows_error[chromium] PASSED [ 50%]
+tests/e2e/test_ui_defects.py::test_double_click_creates_one_case[chromium] PASSED [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/e2e/test_ui_defects.py::test_failed_create_shows_error[chromium]
+PASSED tests/e2e/test_ui_defects.py::test_double_click_creates_one_case[chromium]
+====================== 2 passed, 155 deselected in 2.82s =======================
+
+pytest exit code: 0

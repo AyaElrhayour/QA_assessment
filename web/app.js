@@ -170,9 +170,19 @@ document.getElementById("extract-btn").addEventListener("click", async () => {
 });
 
 document.getElementById("create-btn").addEventListener("click", async () => {
-  const created = await api("POST", "/cases", { extraction: state.extraction });
-  document.getElementById("create-btn").disabled = true;
-  document.getElementById("extract-result").textContent = `Created ${created.case_id}.`;
+  const btn = document.getElementById("create-btn");
+  const out = document.getElementById("extract-result");
+  if (btn.disabled) return;
+  btn.disabled = true;
+  let created;
+  try {
+    created = await api("POST", "/cases", { extraction: state.extraction });
+  } catch (err) {
+    out.textContent = `Create failed: ${err.message}`;
+    btn.disabled = false;
+    return;
+  }
+  out.textContent = `Created ${created.case_id}.`;
   await loadCases();
   openCase(created.case_id);
 });
