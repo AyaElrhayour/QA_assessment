@@ -4,11 +4,26 @@ version = "0.1.0"
 description = "Your tests for the MiniCase sandbox"
 requires-python = ">=3.11"
 dependencies = [
+    "fastapi==0.115.6",
+    "uvicorn==0.34.0",
     "pytest>=8",
     "pytest-playwright>=0.5",
     "requests>=2.32",
     "pyyaml>=6",
+    "openapi-schema-validator>=0.6",
+    "coverage>=7.6",
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = [".", "app"]
+addopts = "-ra --strict-markers"
+markers = [
+    "unit",
+    "integration",
+    "security",
+    "e2e",
+    "perf",
+    "finding(id): links a test to a finding in docs/FINDINGS.md",
+]
+xfail_strict = true
