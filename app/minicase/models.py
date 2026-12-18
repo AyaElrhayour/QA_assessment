@@ -1,29 +1,43 @@
 """Request bodies."""
 
-from datetime import date
-from typing import Literal
+import re
+from datetime import date, datetime
+from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, Field, StrictBool, StrictInt
+from pydantic import BaseModel, BeforeValidator, Field, StrictBool, StrictInt
+
+_ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _iso_date_only(v: Any) -> Any:
+    if isinstance(v, date) and not isinstance(v, datetime):
+        return v
+    if isinstance(v, str) and _ISO_DATE.match(v):
+        return v
+    raise ValueError("must be a date in YYYY-MM-DD format")
+
+
+IsoDate = Annotated[date, BeforeValidator(_iso_date_only)]
 
 
 class EventIn(BaseModel):
     record_id: int | None = None
     term: str | None = None
-    serious: bool | None = None
-    onset_date: date | None = None
+    serious: StrictBool | None = None
+    onset_date: IsoDate | None = None
 
 
 class SeedCase(BaseModel):
-    receipt_date: date | None = None
-    reporter_type: int | None = None
-    patient_age: int | None = None
+    receipt_date: IsoDate | None = None
+    reporter_type: StrictInt | None = None
+    patient_age: StrictInt | None = None
     events: list[EventIn] = Field(default_factory=list)
 
 
 class CasePatch(BaseModel):
-    receipt_date: date | None = None
-    reporter_type: int | None = None
-    patient_age: int | None = None
+    receipt_date: IsoDate | None = None
+    reporter_type: StrictInt | None = None
+    patient_age: StrictInt | None = None
     events: list[EventIn] | None = None
     deleted_record_ids: list[int] = Field(default_factory=list)
 
@@ -36,7 +50,7 @@ Confidence = Literal["High", "Low", "Reviewed"] | None
 
 
 class ExtractedDate(BaseModel):
-    value: date | None
+    value: IsoDate | None
     confidence: Confidence
 
 

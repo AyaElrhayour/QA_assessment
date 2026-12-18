@@ -133,15 +133,44 @@ def test_clear_optional_age(reviewer, seed_case, db_path):
 @pytest.mark.parametrize(
     "body",
     [
-        pytest.param({"patient_age": True}, id="age-bool", marks=defect_marks("F-16")),
-        pytest.param({"reporter_type": "2"}, id="reporter-string", marks=defect_marks("F-16")),
+        pytest.param({"patient_age": True}, id="age-bool", marks=defect_marks("F-16", fixed=True)),
+        pytest.param({"reporter_type": "2"}, id="reporter-string", marks=defect_marks("F-16", fixed=True)),
         pytest.param(
             {"events": [{"term": "X", "serious": "yes"}]}, id="event-serious-string",
-            marks=defect_marks("F-16"),
+            marks=defect_marks("F-16", fixed=True),
         ),
     ],
 )
 def test_strict_integer_types(reviewer, seed_case, db_path, body):
+    case_id = seed_case()["case_id"]
+    row_before = case_row(db_path, case_id)
+    events_before = event_rows(db_path, case_id)
+    api_before = _get(reviewer, case_id)
+
+    r = _patch(reviewer, case_id, body)
+    assert r.status_code == 422, r.text
+
+    assert case_row(db_path, case_id) == row_before
+    assert event_rows(db_path, case_id) == events_before
+    assert _get(reviewer, case_id) == api_before
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        pytest.param({"receipt_date": 0}, id="receipt-int", marks=defect_marks("F-16", fixed=True)),
+        pytest.param({"receipt_date": "0"}, id="receipt-numeric-string", marks=defect_marks("F-16", fixed=True)),
+        pytest.param(
+            {"receipt_date": "2025-01-09T00:00:00"}, id="receipt-datetime", marks=defect_marks("F-16", fixed=True),
+        ),
+        pytest.param(
+            {"events": [{"term": "X", "serious": False, "onset_date": "2025-01-05T00:00:00"}]},
+            id="onset-datetime",
+            marks=defect_marks("F-16", fixed=True),
+        ),
+    ],
+)
+def test_strict_date_types(reviewer, seed_case, db_path, body):
     case_id = seed_case()["case_id"]
     row_before = case_row(db_path, case_id)
     events_before = event_rows(db_path, case_id)

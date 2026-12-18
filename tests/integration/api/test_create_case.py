@@ -73,6 +73,9 @@ F09 = defect_marks("F-09", fixed=True)
         pytest.param({"receipt_date": {"value": "<img src=x>", "confidence": "High"}}, marks=F09, id="html-receipt"),
         pytest.param({"patient_age": {"value": "fifty", "confidence": "High"}}, marks=F09, id="age-string"),
         pytest.param({"patient_age": {"value": 40, "confidence": "Bogus"}}, marks=F09, id="bogus-confidence"),
+        pytest.param(
+            {"receipt_date": {"value": 0, "confidence": "High"}}, marks=defect_marks("F-16", fixed=True), id="receipt-int",
+        ),
     ],
 )
 def test_invalid_supplied_value_rejected_and_no_case_created(reviewer, db_path, fields):

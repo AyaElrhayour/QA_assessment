@@ -18,7 +18,7 @@ FINDINGS = {
     "F-13": "Create button has no error handling and allows double create",
     "F-14": "Role switch leaves the editor open",
     "F-15": "Changing receipt date does not recheck stored onset dates",
-    "F-16": "Non-integer types accepted for integer fields",
+    "F-16": "Wrong value types accepted (bool age, string reporter or serious, non-ISO dates)",
     "F-17": "Unknown routes do not use the Errors shape",
     "F-18": 'Extractor reads "8 months" as age 8 with High confidence',
     "F-19": "Extractor returns random serious for hospitalisation wording",

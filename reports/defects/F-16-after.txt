@@ -1,0 +1,33 @@
+commit: 129ea349a846a6c8f888d1344fb0e0462a40c6d3
+command: .venv/bin/python -m pytest --runxfail --finding F-16 -p no:cacheprovider -rA -v 
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python
+rootdir: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, playwright-0.10.0
+collecting ... collected 157 items / 149 deselected / 8 selected
+
+tests/integration/api/test_catalog_rules.py::test_strict_integer_types[age-bool] PASSED [ 12%]
+tests/integration/api/test_catalog_rules.py::test_strict_integer_types[reporter-string] PASSED [ 25%]
+tests/integration/api/test_catalog_rules.py::test_strict_integer_types[event-serious-string] PASSED [ 37%]
+tests/integration/api/test_catalog_rules.py::test_strict_date_types[receipt-int] PASSED [ 50%]
+tests/integration/api/test_catalog_rules.py::test_strict_date_types[receipt-numeric-string] PASSED [ 62%]
+tests/integration/api/test_catalog_rules.py::test_strict_date_types[receipt-datetime] PASSED [ 75%]
+tests/integration/api/test_catalog_rules.py::test_strict_date_types[onset-datetime] PASSED [ 87%]
+tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[receipt-int] PASSED [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/integration/api/test_catalog_rules.py::test_strict_integer_types[age-bool]
+PASSED tests/integration/api/test_catalog_rules.py::test_strict_integer_types[reporter-string]
+PASSED tests/integration/api/test_catalog_rules.py::test_strict_integer_types[event-serious-string]
+PASSED tests/integration/api/test_catalog_rules.py::test_strict_date_types[receipt-int]
+PASSED tests/integration/api/test_catalog_rules.py::test_strict_date_types[receipt-numeric-string]
+PASSED tests/integration/api/test_catalog_rules.py::test_strict_date_types[receipt-datetime]
+PASSED tests/integration/api/test_catalog_rules.py::test_strict_date_types[onset-datetime]
+PASSED tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[receipt-int]
+====================== 8 passed, 149 deselected in 1.27s =======================
+
+pytest exit code: 0
