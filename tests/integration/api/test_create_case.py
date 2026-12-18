@@ -4,7 +4,7 @@ import pytest
 
 from tests.support.contract import assert_matches_contract, assert_matches_schema
 from tests.support.db import case_count, case_row
-from tests.support.defects import defect_marks, known_defect
+from tests.support.defects import defect_marks, fixed_defect, known_defect
 
 SCALARS = ("receipt_date", "reporter_type", "patient_age")
 
@@ -125,7 +125,7 @@ def test_draft_onset_checked_when_receipt_completed(reviewer, db_path):
     assert case_row(db_path, case_id)["receipt_date"] is None
 
 
-@known_defect("F-03")
+@fixed_defect("F-03")
 def test_reporter_value_wins_over_label(reviewer):
     fields = {"reporter_type": {"value": 2, "label": "Lawyer", "confidence": "High"}}
     r = _create(reviewer, {"extraction": extraction(**fields)})

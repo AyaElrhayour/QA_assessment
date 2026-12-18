@@ -117,7 +117,7 @@ def _plain(field: dict | None):
     """The value of one extracted field, without its confidence."""
     if not field:
         return None
-    return field.get("label", field.get("value"))
+    return field.get("value")
 
 
 def _confidence(field: dict | None) -> str | None:
@@ -130,10 +130,11 @@ def create_from_extraction(conn: sqlite3.Connection, extraction: dict) -> str:
         raise ApiError(422, "extraction.fields is required", "extraction.fields")
     scalar_names = ("receipt_date", "reporter_type", "patient_age")
     confidence = {name: _confidence(fields.get(name)) for name in scalar_names}
+    reporter = _plain(fields.get("reporter_type"))
     case_id = _insert_case(
         conn,
         _plain(fields.get("receipt_date")),
-        _plain(fields.get("reporter_type")),
+        None if reporter is None else str(reporter),
         _plain(fields.get("patient_age")),
         confidence,
     )

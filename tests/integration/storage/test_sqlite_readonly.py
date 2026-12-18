@@ -6,7 +6,7 @@ import pytest
 
 from tests.support.api import load_document
 from tests.support.db import case_row, connect_ro, event_rows
-from tests.support.defects import known_defect
+from tests.support.defects import fixed_defect
 
 
 def test_readonly_connection_cannot_write(db_path):
@@ -39,7 +39,7 @@ def test_events_stored_by_record_id(reviewer, seed_case, db_path):
         assert row["onset_date"] == ev["onset_date"]
 
 
-@known_defect("F-03")
+@fixed_defect("F-03")
 def test_extracted_case_stores_reporter_id(reviewer, extract, db_path):
     extraction = extract(load_document("doc-01"))
     r = reviewer.post("/cases", json={"extraction": extraction})
