@@ -34,7 +34,7 @@ before/after evidence. Add an extraction eval, a coverage gate and CI.
 - Regression tests assert the correct behaviour only; known defects use `known_defect("F-xx")` (strict xfail).
 - CI Python 3.12; local `.venv` may be 3.14 (README states this).
 - Work on branch `work/test-suite`; do not push without asking the owner.
-- Every commit ends with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+- Commits carry no Co-Authored-By or AI attribution line (owner rule, 2026-12-18).
 - Default seed body (used everywhere a "valid case" is needed): `receipt_date "2025-01-10"`, `reporter_type 1`, `patient_age 40`, events `[{"term": "Headache", "serious": false, "onset_date": "2025-01-05"}, {"term": "Nausea", "serious": true, "onset_date": "2025-01-06"}]`.
 
 ## Review Focus
