@@ -39,7 +39,7 @@ def test_reader_cannot_persist_edit(page: Page, reviewer, seed_case):
     assert r.json()["patient_age"] == 40
 
 
-@known_defect("F-14")
+@fixed_defect("F-14")
 def test_role_switch_closes_editor(page: Page, seed_case):
     case_id = seed_case()["case_id"]
     rp = ReviewPage(page)

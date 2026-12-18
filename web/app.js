@@ -4,6 +4,10 @@ const roleSelect = document.getElementById("role");
 roleSelect.value = localStorage.getItem("minicase-token") || roleSelect.value;
 roleSelect.addEventListener("change", () => {
   localStorage.setItem("minicase-token", roleSelect.value);
+  state.caseData = null;
+  document.getElementById("editor").hidden = true;
+  document.getElementById("editor-empty").hidden = false;
+  setMessage("");
   loadCases();
 });
 
