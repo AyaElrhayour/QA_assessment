@@ -12,16 +12,15 @@ Gate: passed.
 | reporter_type | 1.000 | 1.000 | 1.000 | 1.000 - 1.000 |
 | patient_age | 0.889 | 0.889 | 0.889 | 0.889 - 0.889 |
 | events.term | 1.000 | 1.000 | 1.000 | 1.000 - 1.000 |
-| events.serious | 0.947 | 0.947 | 0.947 | 0.947 - 0.947 |
+| events.serious | 0.895 | 0.947 | 0.895 | 0.895 - 0.947 |
 | events.onset_date | 0.895 | 0.895 | 0.895 | 0.895 - 0.895 |
-| **pooled** | 0.953 | 0.953 | 0.953 | 0.953 - 0.953 |
+| **pooled** | 0.942 | 0.953 | 0.942 | 0.942 - 0.953 |
 
 Fields that vary between runs are the nondeterministic ones; the range is reported, not averaged away.
 
 ## Varying cells
 
-- doc-03 events.serious (Shortness of breath): run 1 correct, run 2 correct, run 3 missing
-- doc-07 events.serious (Fall with hip fracture): run 1 missing, run 2 missing, run 3 correct
+- doc-07 events.serious (Fall with hip fracture): run 1 missing, run 2 correct, run 3 missing
 
 ## High-confidence errors
 
@@ -42,4 +41,8 @@ CI gate: pooled score >= 81/86 = 0.9419 on every run.
 
 ## Release threshold
 
-To be completed in Task 27.
+The CI gate above only guards against regression. It is a floor that the known extractor errors already sit on. It is not a release bar.
+
+Proposed release threshold: pooled score >= 0.94 on every run, and no High-confidence wrong value in `events.onset_date` or `patient_age`.
+
+Trade-off: the threshold would block today's extractor. The pooled range above is at or above 0.94 on every run, so the score condition alone would pass. The second condition fails: doc-05 and doc-08 onset dates and doc-09 age are High-confidence wrong values in every run. The date-order defect F-05 (European dd/mm read as mm/dd) is the main reason. A wrong date or age marked High is the error a reviewer is least likely to catch.

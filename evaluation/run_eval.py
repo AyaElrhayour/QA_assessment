@@ -119,7 +119,20 @@ def overall_md(summaries: list[dict], failures: list[str], varying: list[str]) -
         "- Random: doc-03 and doc-07 `serious` is True (correct) or None (missing).",
         "- So the pooled score is in [81/86, 83/86] = [0.942, 0.965]. The lower bound "
         "holds on every run, so the gate is stable.",
-        "", "## Release threshold", "", "To be completed in Task 27.", ""]
+        "", "## Release threshold", "",
+        "The CI gate above only guards against regression. It is a floor that the "
+        "known extractor errors already sit on. It is not a release bar.",
+        "",
+        "Proposed release threshold: pooled score >= 0.94 on every run, and no "
+        "High-confidence wrong value in `events.onset_date` or `patient_age`.",
+        "",
+        "Trade-off: the threshold would block today's extractor. The pooled range "
+        "above is at or above 0.94 on every run, so the score condition alone would "
+        "pass. The second condition fails: doc-05 and doc-08 onset dates and doc-09 "
+        "age are High-confidence wrong values in every run. The date-order defect "
+        "F-05 (European dd/mm read as mm/dd) is the main reason. A wrong date or "
+        "age marked High is the error a reviewer is least likely to catch.",
+        ""]
     return "\n".join(lines)
 
 
