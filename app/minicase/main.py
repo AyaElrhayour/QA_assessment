@@ -86,7 +86,7 @@ def get_case(case_id: str, _: str = Depends(current_role)):
 
 
 @app.patch("/cases/{case_id}")
-def patch_case(case_id: str, body: CasePatch, _: str = Depends(current_role)):
+def patch_case(case_id: str, body: CasePatch, _: str = Depends(require_reviewer)):
     with db.connect() as conn:
         cases.update_case(conn, case_id, body)
         return cases.get_case(conn, case_id)

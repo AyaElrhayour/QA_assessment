@@ -27,7 +27,7 @@ def test_reader_can_read(reader, seed_case):
         ("post", "/extract", {"text": load_document("doc-01")}),
         ("post", "/cases", DRAFT),
         ("post", "/test-api/seed", DEFAULT_SEED),
-        pytest.param("patch", "/cases/{case_id}", {"patient_age": 41}, marks=defect_marks("F-07")),
+        pytest.param("patch", "/cases/{case_id}", {"patient_age": 41}, marks=defect_marks("F-07", fixed=True)),
     ],
     ids=["extract", "create-case", "seed", "patch"],
 )

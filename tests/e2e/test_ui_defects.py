@@ -7,7 +7,7 @@ from playwright.sync_api import Page, expect
 from tests.e2e.review_page import ReviewPage
 from harness.service import PROJECT_ROOT
 from tests.support.api import load_document
-from tests.support.defects import known_defect
+from tests.support.defects import fixed_defect, known_defect
 
 CATALOG = json.loads((PROJECT_ROOT / "catalog.json").read_text())
 TERM_MAX = CATALOG["fields"]["events"]["items"]["term"]["rules"]["max_length"]
@@ -24,7 +24,7 @@ def test_term_input_limit_matches_catalog(page: Page, seed_case):
     expect(term).to_have_attribute("maxlength", str(TERM_MAX))
 
 
-@known_defect("F-07")
+@fixed_defect("F-07")
 def test_reader_cannot_persist_edit(page: Page, reviewer, seed_case):
     case_id = seed_case()["case_id"]
     rp = ReviewPage(page)
