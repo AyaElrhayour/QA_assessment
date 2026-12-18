@@ -4,7 +4,7 @@ import pytest
 
 from tests.support.contract import assert_matches_contract, assert_matches_schema
 from tests.support.db import case_count, case_row
-from tests.support.defects import defect_marks, fixed_defect, known_defect
+from tests.support.defects import defect_marks, fixed_defect
 
 SCALARS = ("receipt_date", "reporter_type", "patient_age")
 
@@ -109,7 +109,7 @@ def test_malformed_extraction_is_422_json(reviewer, body):
     assert_matches_schema(r.json(), "Errors")
 
 
-@known_defect("F-15")
+@fixed_defect("F-15")
 def test_draft_onset_checked_when_receipt_completed(reviewer, db_path):
     fields = {
         "reporter_type": {"value": 1, "label": "Physician", "confidence": "High"},

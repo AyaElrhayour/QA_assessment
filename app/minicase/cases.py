@@ -178,6 +178,21 @@ def update_case(conn: sqlite3.Connection, case_id: str, patch: CasePatch) -> Non
     errors = validation.check_case(receipt, reporter, age)
     for i, ev in enumerate(patch.events or []):
         errors += validation.check_event(i, ev.term, ev.serious, ev.onset_date, receipt)
+    if "receipt_date" in sent and receipt is not None:
+        replaced = {ev.record_id for ev in patch.events or [] if ev.record_id is not None}
+        deleted = set(patch.deleted_record_ids or [])
+        years = catalog.event_rules("onset_date").get("not_before_receipt_date_minus_years")
+        if years:
+            earliest = validation._minus_years(receipt, years)
+            for stored in current["events"]:
+                rid = stored["record_id"]
+                if rid in replaced or rid in deleted or stored["onset_date"] is None:
+                    continue
+                if _to_date(stored["onset_date"]) < earliest:
+                    errors.append({
+                        "field": "receipt_date",
+                        "message": f"would make onset_date of event {rid} earlier than {earliest}",
+                    })
     if errors:
         raise FieldErrors(errors)
 
