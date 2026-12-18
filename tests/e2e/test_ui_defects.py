@@ -74,11 +74,12 @@ def test_unknown_serious_not_saved_as_false(page: Page, reviewer):
     rp.edit_event(record_id, term="Fall from height")
     status = rp.save()
 
+    assert status == 422
+    expect(rp.message()).to_contain_text("serious")
     r = reviewer.get(f"/cases/{case_id}")
     assert r.status_code == 200, r.text
-    assert r.json()["events"][0]["serious"] is not False
-    if status != 200:
-        expect(rp.message()).to_contain_text("serious")
+    assert r.json()["events"][0]["serious"] is None
+    assert r.json()["events"][0]["term"] == "Fall"
 
 
 @fixed_defect("F-13")

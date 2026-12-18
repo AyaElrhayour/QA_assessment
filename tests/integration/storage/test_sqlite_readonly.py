@@ -12,7 +12,7 @@ from tests.support.defects import fixed_defect
 def test_readonly_connection_cannot_write(db_path):
     conn = connect_ro(db_path)
     try:
-        with pytest.raises(sqlite3.OperationalError):
+        with pytest.raises(sqlite3.OperationalError, match="readonly"):
             conn.execute("INSERT INTO cases (case_id) VALUES ('MC-RO-TEST')")
     finally:
         conn.close()

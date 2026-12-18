@@ -1,4 +1,7 @@
-"""Stored markup must never execute in the case list (F-12, mitigated by the F-09 fix)."""
+"""Markup cannot reach storage (F-12 is mitigated by the F-09 server-side validation).
+
+The UI innerHTML sink itself is not exercised: the server now rejects every value that
+would reach the case list."""
 
 from tests.support.defects import fixed_defect
 
@@ -6,7 +9,7 @@ PAYLOAD = '<img src=x onerror="window.__xss=1">'
 
 
 @fixed_defect("F-09")
-def test_stored_markup_never_executes(reviewer, page):
+def test_markup_in_extracted_date_is_rejected(reviewer):
     body = {"extraction": {"fields": {
         "receipt_date": {"value": PAYLOAD, "confidence": "High"},
         "reporter_type": {"value": None, "label": None, "confidence": "Low"},
@@ -14,12 +17,4 @@ def test_stored_markup_never_executes(reviewer, page):
         "events": [],
     }}}
     r = reviewer.post("/cases", json=body)
-    if r.status_code == 201:
-        case_id = r.json()["case_id"]
-        page.goto("/")
-        row = page.locator(f'tr[data-case-id="{case_id}"]')
-        row.wait_for(state="visible")
-        assert page.evaluate("window.__xss") is None
-        assert row.locator("img").count() == 0
-        assert PAYLOAD in row.inner_text()
     assert r.status_code == 422, r.text

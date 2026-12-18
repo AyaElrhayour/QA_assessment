@@ -128,6 +128,25 @@ def test_draft_onset_checked_when_receipt_completed(reviewer, db_path):
     assert case_row(db_path, case_id)["receipt_date"] is None
 
 
+def test_receipt_change_with_old_event_deleted_is_accepted(reviewer, db_path):
+    fields = {
+        "reporter_type": {"value": 1, "label": "Physician", "confidence": "High"},
+        "patient_age": {"value": 40, "confidence": "High"},
+        "events": [event(serious=False, onset="2010-01-01")],
+    }
+    r = _create(reviewer, {"extraction": extraction(**fields)})
+    assert r.status_code == 201, r.text
+    case_id = r.json()["case_id"]
+    record_id = r.json()["events"][0]["record_id"]
+    p = reviewer.patch(
+        f"/cases/{case_id}",
+        json={"receipt_date": "2025-01-10", "deleted_record_ids": [record_id]},
+    )
+    assert p.status_code == 200, p.text
+    assert p.json()["events"] == []
+    assert case_row(db_path, case_id)["receipt_date"] == "2025-01-10"
+
+
 @fixed_defect("F-03")
 def test_reporter_value_wins_over_label(reviewer):
     fields = {"reporter_type": {"value": 2, "label": "Lawyer", "confidence": "High"}}

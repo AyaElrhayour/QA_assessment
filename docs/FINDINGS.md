@@ -128,7 +128,7 @@ Test IDs come from `pytest --collect-only -q`. Run one finding with `pytest --fi
 - Observed: Future date, age 500, unknown reporter, non-date strings and bogus confidence all gave 201.
 - Impact: Invalid data enters storage.
 - Source requirement: catalog.json rules; openapi.yaml
-- Tests: `security/test_markup.py::test_stored_markup_never_executes[chromium]`, `integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[future-receipt]`, `integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[age-121]`, `integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[reporter-6]`, `integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[term-256]`, `integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[html-receipt]`, `integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[age-string]`, `integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[bogus-confidence]`
+- Tests: `security/test_markup.py::test_markup_in_extracted_date_is_rejected`, `integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[future-receipt]`, `integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[age-121]`, `integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[reporter-6]`, `integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[term-256]`, `integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[html-receipt]`, `integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[age-string]`, `integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[bogus-confidence]`
 - Status: fixed in e1196cc
 - Captures: [before](../reports/defects/F-09-before.txt), [after](../reports/defects/F-09-after.txt)
 
@@ -164,8 +164,8 @@ Test IDs come from `pytest --collect-only -q`. Run one finding with `pytest --fi
 - Observed: The list built cells with `innerHTML`.
 - Impact: Stored markup could execute.
 - Source requirement: security
-- Tests: `security/test_markup.py::test_stored_markup_never_executes[chromium]`
-- Status: mitigated: the F-09 server-side validation rejects markup in dates and codes. The test passes, but the UI still uses `innerHTML`.
+- Tests: `security/test_markup.py::test_markup_in_extracted_date_is_rejected`
+- Status: mitigated: the F-09 server-side validation rejects markup in dates and codes. The test checks only that the server rejects the markup. The UI's `innerHTML` sink itself is not exercised, because the server now rejects every value that reaches the list; the UI still uses `innerHTML`.
 - Captures: no before/after capture
 
 ## F-13
