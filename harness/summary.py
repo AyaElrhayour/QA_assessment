@@ -61,11 +61,24 @@ def eval_section(eval_dir: Path = EVAL_DIR) -> list[str]:
             s = json.loads(f.read_text())
             p = s["pooled"]
             rows.append(f"| {s['run']} | {p['correct']} | {p['wrong']} | {p['missing']} | {p['extra']} | {p['score']:.4f} |")
-        except (OSError, ValueError, KeyError):
+        except (OSError, ValueError, KeyError, TypeError):
             rows.append(f"| {f.parent.name} | {NA} | | | | |")
     if not rows:
         return lines + [NA, ""]
     return lines + ["| run | correct | wrong | missing | extra | pooled score |", "|---|---|---|---|---|---|"] + rows + [""]
+
+
+def gate_section(eval_dir: Path = EVAL_DIR) -> list[str]:
+    lines = ["## Eval gate", ""]
+    try:
+        text = (eval_dir / "SUMMARY.md").read_text()
+    except OSError:
+        return lines + [NA, ""]
+    m = re.search(r"^## GATE FAILED\s*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    if not m:
+        return lines + ["Eval gate: PASSED", ""]
+    msgs = [x.strip() for x in m.group(1).splitlines() if x.strip()]
+    return lines + ["Eval gate: FAILED"] + msgs + [""]
 
 
 def coverage_section(path: Path = COVERAGE) -> list[str]:
@@ -79,7 +92,7 @@ def coverage_section(path: Path = COVERAGE) -> list[str]:
 
 
 def main() -> None:
-    out = ["# Run summary", ""] + pytest_section() + eval_section() + coverage_section()
+    out = ["# Run summary", ""] + pytest_section() + eval_section() + gate_section() + coverage_section()
     print("\n".join(out))
 
 
