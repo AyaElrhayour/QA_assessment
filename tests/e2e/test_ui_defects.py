@@ -50,7 +50,7 @@ def test_role_switch_closes_editor(page: Page, seed_case):
     expect(page.locator("#editor")).to_be_hidden()
 
 
-@known_defect("F-11")
+@fixed_defect("F-11")
 def test_unknown_serious_not_saved_as_false(page: Page, reviewer):
     extraction = {"fields": {
         "receipt_date": {"value": "2025-01-10", "confidence": "High"},

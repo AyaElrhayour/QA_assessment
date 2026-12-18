@@ -89,6 +89,7 @@ function eventRow(ev) {
     <td><button type="button" class="link">Delete</button></td>`;
   tr.querySelector('[aria-label="Reported Term"]').value = ev.term || "";
   tr.querySelector('[aria-label="Serious"]').checked = !!ev.serious;
+  if (ev.serious === null) tr.querySelector('[aria-label="Serious"]').indeterminate = true;
   tr.querySelector('[aria-label="Onset Date"]').value = ev.onset_date || "";
   tr.querySelector("button").addEventListener("click", () => {
     if (tr.dataset.recordId) state.deleted.push(Number(tr.dataset.recordId));
@@ -102,10 +103,11 @@ document.getElementById("add-event").addEventListener("click", () => {
 });
 
 function readRow(tr) {
+  const serious = tr.querySelector('[aria-label="Serious"]');
   return {
     record_id: tr.dataset.recordId ? Number(tr.dataset.recordId) : null,
     term: tr.querySelector('[aria-label="Reported Term"]').value,
-    serious: tr.querySelector('[aria-label="Serious"]').checked,
+    serious: serious.indeterminate ? null : serious.checked,
     onset_date: tr.querySelector('[aria-label="Onset Date"]').value || null,
   };
 }
@@ -126,7 +128,7 @@ function changedPayload() {
   const events = [...document.querySelectorAll("#events tbody tr")].map(readRow).filter(row => {
     if (row.record_id === null) return true;
     const saved = c.events.find(e => e.record_id === row.record_id);
-    return row.term !== (saved.term || "") || row.serious !== !!saved.serious || row.onset_date !== saved.onset_date;
+    return row.term !== (saved.term || "") || row.serious !== saved.serious || row.onset_date !== saved.onset_date;
   });
   if (events.length) payload.events = events;
   if (state.deleted.length) payload.deleted_record_ids = state.deleted;
