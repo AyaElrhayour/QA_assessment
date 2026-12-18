@@ -143,3 +143,10 @@ def test_high_confidence_errors_lists_only_high_wrong_or_extra():
         rec("both_absent", actual=None),
     ]
     assert high_confidence_errors(keep + drop) == keep
+
+
+def test_null_term_on_both_sides_is_both_absent():
+    lab = label([{"term": None, "serious": None, "onset_date": None}])
+    ext = extraction([pev(None, None, None)])
+    recs = score_report(lab, ext, "doc-01")
+    assert [r["outcome"] for r in recs if r["field"] == "events.term"] == ["both_absent"]

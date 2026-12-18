@@ -55,7 +55,8 @@ def score_report(label: dict, extraction: dict, report: str) -> list[dict]:
             cell = _cell(pred_ev, n)
             expected, actual = exp_ev.get(n), cell.get("value")
             if n == "term":
-                outcome = CORRECT  # pairing guarantees equal normalized terms
+                # pairing guarantees equal normalized terms; a null term on both sides is absent
+                outcome = BOTH_ABSENT if expected is None and actual is None else CORRECT
             else:
                 outcome = compare(expected, actual)
             records.append(

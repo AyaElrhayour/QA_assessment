@@ -119,6 +119,21 @@ def overall_md(summaries: list[dict], failures: list[str], varying: list[str]) -
         "- Random: doc-03 and doc-07 `serious` is True (correct) or None (missing).",
         "- So the pooled score is in [81/86, 83/86] = [0.942, 0.965]. The lower bound "
         "holds on every run, so the gate is stable.",
+        "", "## Matching rules", "",
+        "- Normalization of terms: NFC, strip, collapse whitespace, casefold. "
+        "Punctuation is kept.",
+        "- Label events and predicted events are paired one-to-one by normalized term, "
+        "irrespective of order.",
+        "- Duplicates within one normalized term: both sides are sorted by the same key, "
+        "(onset_date as an ISO string with None last, serious with None last), and "
+        "then paired in that order.",
+        "- An unmatched label event counts each of its non-null fields (term, serious, "
+        "onset_date) as missing. An unmatched predicted event counts each of its "
+        "non-null fields as extra. A null field on an unmatched event is both_absent.",
+        "- Null on both sides is both_absent and is left out of the score.",
+        "- Comparison is strict and typed: False, 0 and None are all different, and "
+        '"1" is not 1.',
+        "- The reporter is compared by codelist ID.",
         "", "## Release threshold", "",
         "The CI gate above only guards against regression. It is a floor that the "
         "known extractor errors already sit on. It is not a release bar.",

@@ -101,7 +101,7 @@ Backend statement and branch coverage of `app/minicase`, measured on the running
 - [Risk map](docs/RISK_MAP.md)
 - [Findings F-01 to F-19, with status and assumptions](docs/FINDINGS.md)
 - [F-02 write-up](docs/DEFECT-F-02.md) and before/after captures in `reports/defects/`
-- Eval summaries: [overall and release threshold](reports/eval/SUMMARY.md), [run 1](reports/eval/run-1/summary.md), [run 2](reports/eval/run-2/summary.md), [run 3](reports/eval/run-3/summary.md)
+- Eval summaries: [overall and release threshold](reports/eval/SUMMARY.md), [matching rules](reports/eval/SUMMARY.md#matching-rules), [run 1](reports/eval/run-1/summary.md), [run 2](reports/eval/run-2/summary.md), [run 3](reports/eval/run-3/summary.md)
 - [Run summary](reports/RUN_SUMMARY.md)
 
 ### Why `/test-api/reset` is never called

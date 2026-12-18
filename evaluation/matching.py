@@ -8,9 +8,17 @@ def _value(event: dict, name: str):
     return (event.get(name) or {}).get("value")
 
 
+def _sort_key(onset, serious):
+    """(onset ISO string, None last), (serious, None last)."""
+    return (onset is None, onset or "", serious is None, 0 if serious is None else int(serious))
+
+
+def _label_key(event: dict):
+    return _sort_key(event.get("onset_date"), event.get("serious"))
+
+
 def _predicted_key(event: dict):
-    serious = _value(event, "serious")
-    return (_value(event, "onset_date") or "", -1 if serious is None else int(serious))
+    return _sort_key(_value(event, "onset_date"), _value(event, "serious"))
 
 
 def pair_events(expected: list[dict], predicted: list[dict]):
@@ -30,6 +38,7 @@ def pair_events(expected: list[dict], predicted: list[dict]):
     used_e: set[int] = set()
     used_p: set[int] = set()
     for key, e_idx in exp_groups.items():
+        e_idx = sorted(e_idx, key=lambda i: _label_key(expected[i]))
         p_idx = sorted(pred_groups.get(key, []), key=lambda j: _predicted_key(predicted[j]))
         for i, j in zip(e_idx, p_idx):
             pairs.append((expected[i], predicted[j]))
