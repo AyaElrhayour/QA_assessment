@@ -8,9 +8,9 @@ Reports scored: 10
 | reporter_type | 10 | 0 | 0 | 0 | 0 | 1.000 |
 | patient_age | 8 | 1 | 0 | 0 | 1 | 0.889 |
 | events.term | 19 | 0 | 0 | 0 | 0 | 1.000 |
-| events.serious | 18 | 0 | 1 | 0 | 0 | 0.947 |
+| events.serious | 19 | 0 | 0 | 0 | 0 | 1.000 |
 | events.onset_date | 17 | 2 | 0 | 0 | 0 | 0.895 |
-| **pooled** | 82 | 3 | 1 | 0 | 1 | 0.953 |
+| **pooled** | 83 | 3 | 0 | 0 | 1 | 0.965 |
 
 ## High-confidence errors
 

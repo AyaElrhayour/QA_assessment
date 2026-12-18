@@ -46,12 +46,12 @@
       "score": 1.0
     },
     "events.serious": {
-      "correct": 18,
+      "correct": 19,
       "wrong": 0,
-      "missing": 1,
+      "missing": 0,
       "extra": 0,
       "both_absent": 0,
-      "score": 0.9473684210526315
+      "score": 1.0
     },
     "events.onset_date": {
       "correct": 17,
@@ -63,12 +63,12 @@
     }
   },
   "pooled": {
-    "correct": 82,
+    "correct": 83,
     "wrong": 3,
-    "missing": 1,
+    "missing": 0,
     "extra": 0,
     "both_absent": 1,
-    "score": 0.9534883720930233
+    "score": 0.9651162790697675
   },
   "high_confidence_errors": [
     {
