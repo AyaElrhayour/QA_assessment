@@ -56,7 +56,7 @@ Test IDs come from `pytest --collect-only -q`. Run one finding with `pytest --fi
 - Observed: The label was stored. Value 2 with label "Lawyer" gave 4; an unknown label read back as null.
 - Impact: Reporter type is wrong or lost in storage.
 - Source requirement: catalog.json reporter_type codelist; spec §11
-- Tests: `integration/api/test_create_case.py::test_reporter_value_wins_over_label`, `integration/storage/test_sqlite_readonly.py::test_extracted_case_stores_reporter_id`, `unit/test_cases_helpers.py::test_plain_reporter_returns_codelist_id`
+- Tests: `integration/api/test_create_case.py::test_reporter_value_wins_over_label`, `integration/storage/test_sqlite_readonly.py::test_extracted_case_stores_reporter_id`
 - Status: fixed in b2cb905
 - Captures: [before](../reports/defects/F-03-before.txt), [after](../reports/defects/F-03-after.txt)
 
@@ -262,7 +262,7 @@ Open, low impact.
 
 ## Manual confirmation
 
-Done by hand in a real Chrome browser.
+Done in a real Chrome browser, driven by the AI assistant through the Claude in Chrome extension on the owner's machine, before and after the fixes.
 
 On the starter: F-02, F-04, F-07 and F-01 were reproduced, each with a green "Saved." banner.
 

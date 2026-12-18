@@ -117,17 +117,6 @@ def seed_case(conn: sqlite3.Connection, body: SeedCase) -> str:
     return case_id
 
 
-def _plain(field: dict | None):
-    """The value of one extracted field, without its confidence."""
-    if not field:
-        return None
-    return field.get("value")
-
-
-def _confidence(field: dict | None) -> str | None:
-    return field.get("confidence") if field else None
-
-
 def create_from_extraction(conn: sqlite3.Connection, extraction: Extraction) -> str:
     fields = extraction.fields
     receipt = fields.receipt_date.value

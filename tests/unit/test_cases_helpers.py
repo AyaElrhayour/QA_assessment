@@ -1,5 +1,4 @@
-from minicase.cases import _plain, _reporter_id
-from tests.support.defects import fixed_defect
+from minicase.cases import _reporter_id
 
 
 def test_reporter_id_digits():
@@ -13,7 +12,3 @@ def test_reporter_id_label_fallback():
 def test_reporter_id_none():
     assert _reporter_id(None) is None
 
-
-@fixed_defect("F-03")
-def test_plain_reporter_returns_codelist_id():
-    assert _plain({"value": 2, "label": "Lawyer", "confidence": "High"}) == 2

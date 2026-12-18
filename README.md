@@ -44,7 +44,7 @@ The API uses `Authorization: Bearer <token>` for the operations in `openapi.yaml
 | `catalog.json` | Field meanings, limits, required values and code IDs. |
 | `documents/`, `expected/` | Ten synthetic input reports and independently supplied reference values. |
 | `app/`, `web/` | FastAPI service, local extractor and browser UI. |
-| `tests/`, `pyproject.toml` | Empty test directory and suggested test dependencies. |
+| `tests/`, `pyproject.toml` | The test suite (unit, integration, security, e2e, perf, plus shared support code and fixtures) and the test dependencies. |
 | `POST /test-api/seed` | Set up an independently identifiable valid case; returns the generated case and IDs. |
 | `POST /test-api/reset` | Clears the **whole** instance. Use only on a disposable instance you own, outside concurrent tests. |
 
@@ -112,10 +112,11 @@ It clears the whole instance. Each test creates its own records and finds them b
 
 - Latest green run on the fully fixed code (commit 7be811b, 157 passed): https://github.com/AyaElrhayour/QA_assessment/actions/runs/50381850924
 - First green run, on the tests-only starter reference (commit 96335c0): https://github.com/AyaElrhayour/QA_assessment/actions/runs/50365685997
+- Final run: _updated after push_
 
 ### Verified only locally
 
-The suite was run locally on Python 3.14. CI runs Python 3.12. Local and CI runs both passed on the commits above, but the final docs commit has not been run in CI.
+The suite was run locally on Python 3.14. CI runs Python 3.12. Local and CI runs both passed on the commits above.
 
 ### Open items
 
@@ -123,12 +124,13 @@ F-05, F-18 and F-19 are extractor behaviour, reported only (see the eval). F-12 
 
 ### How we used AI tools
 
-We used AI coding tools (Claude Code) to analyse the starter and draft the plan. Separate implementer and reviewer agents did the work, and we read every diff before pushing.
+We used AI coding tools (Claude Code) to analyse the starter and draft the plan. Separate implementer and reviewer agents did the work, and each change was reviewed by a separate reviewer agent or by the coordinating agent before it was pushed.
 
 Independent checks:
 
 - Probe scripts reproduced each defect against the running starter before any test was written.
-- The main defects (F-01, F-02, F-04, F-07) were also reproduced by hand in a real Chrome browser, and re-checked there after the fixes.
+- The main defects (F-01, F-02, F-04, F-07) were also reproduced in a real Chrome browser, driven by the AI assistant through the Claude in Chrome extension on the owner's machine, before and after the fixes.
+- Owner's independent check: _to be confirmed by the owner_
 
 One example of a review catching an AI mistake: the defect-capture script always recorded exit code 0, so a failing capture looked like a pass. The review found it and it was fixed in commit 8d2135f.
 
