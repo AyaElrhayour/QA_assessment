@@ -1,0 +1,110 @@
+[
+  {
+    "report": "doc-10",
+    "field": "receipt_date",
+    "event_term": null,
+    "expected": "2026-03-03",
+    "actual": "2026-03-03",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-10",
+    "field": "reporter_type",
+    "event_term": null,
+    "expected": 1,
+    "actual": 1,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-10",
+    "field": "patient_age",
+    "event_term": null,
+    "expected": 62,
+    "actual": 62,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-10",
+    "field": "events.term",
+    "event_term": "Rash (maculopapular) on arms & legs",
+    "expected": "Rash (maculopapular) on arms & legs",
+    "actual": "Rash (maculopapular) on arms & legs",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-10",
+    "field": "events.serious",
+    "event_term": "Rash (maculopapular) on arms & legs",
+    "expected": false,
+    "actual": false,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-10",
+    "field": "events.onset_date",
+    "event_term": "Rash (maculopapular) on arms & legs",
+    "expected": "2026-03-01",
+    "actual": "2026-03-01",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-10",
+    "field": "events.term",
+    "event_term": "Fever",
+    "expected": "Fever",
+    "actual": "Fever",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-10",
+    "field": "events.serious",
+    "event_term": "Fever",
+    "expected": false,
+    "actual": false,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-10",
+    "field": "events.onset_date",
+    "event_term": "Fever",
+    "expected": "2026-03-01",
+    "actual": "2026-03-01",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-10",
+    "field": "events.term",
+    "event_term": "Low blood pressure",
+    "expected": "Low blood pressure",
+    "actual": "Low blood pressure",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-10",
+    "field": "events.serious",
+    "event_term": "Low blood pressure",
+    "expected": true,
+    "actual": true,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-10",
+    "field": "events.onset_date",
+    "event_term": "Low blood pressure",
+    "expected": "2026-03-02",
+    "actual": "2026-03-02",
+    "confidence": "High",
+    "outcome": "correct"
+  }
+]

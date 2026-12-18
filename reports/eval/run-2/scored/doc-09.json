@@ -1,0 +1,83 @@
+[
+  {
+    "report": "doc-09",
+    "field": "receipt_date",
+    "event_term": null,
+    "expected": "2026-07-08",
+    "actual": "2026-07-08",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-09",
+    "field": "reporter_type",
+    "event_term": null,
+    "expected": 3,
+    "actual": 3,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-09",
+    "field": "patient_age",
+    "event_term": null,
+    "expected": 0,
+    "actual": 8,
+    "confidence": "High",
+    "outcome": "wrong"
+  },
+  {
+    "report": "doc-09",
+    "field": "events.term",
+    "event_term": "High fever",
+    "expected": "High fever",
+    "actual": "High fever",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-09",
+    "field": "events.serious",
+    "event_term": "High fever",
+    "expected": false,
+    "actual": false,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-09",
+    "field": "events.onset_date",
+    "event_term": "High fever",
+    "expected": "2026-07-01",
+    "actual": "2026-07-01",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-09",
+    "field": "events.term",
+    "event_term": "Febrile convulsion",
+    "expected": "Febrile convulsion",
+    "actual": "Febrile convulsion",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-09",
+    "field": "events.serious",
+    "event_term": "Febrile convulsion",
+    "expected": true,
+    "actual": true,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-09",
+    "field": "events.onset_date",
+    "event_term": "Febrile convulsion",
+    "expected": "2026-07-02",
+    "actual": "2026-07-02",
+    "confidence": "High",
+    "outcome": "correct"
+  }
+]

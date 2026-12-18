@@ -1,0 +1,83 @@
+[
+  {
+    "report": "doc-02",
+    "field": "receipt_date",
+    "event_term": null,
+    "expected": "2026-02-02",
+    "actual": "2026-02-02",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-02",
+    "field": "reporter_type",
+    "event_term": null,
+    "expected": 2,
+    "actual": 2,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-02",
+    "field": "patient_age",
+    "event_term": null,
+    "expected": 67,
+    "actual": 67,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-02",
+    "field": "events.term",
+    "event_term": "Nausea",
+    "expected": "Nausea",
+    "actual": "Nausea",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-02",
+    "field": "events.serious",
+    "event_term": "Nausea",
+    "expected": false,
+    "actual": false,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-02",
+    "field": "events.onset_date",
+    "event_term": "Nausea",
+    "expected": "2026-01-28",
+    "actual": "2026-01-28",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-02",
+    "field": "events.term",
+    "event_term": "Dizziness",
+    "expected": "Dizziness",
+    "actual": "Dizziness",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-02",
+    "field": "events.serious",
+    "event_term": "Dizziness",
+    "expected": false,
+    "actual": false,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-02",
+    "field": "events.onset_date",
+    "event_term": "Dizziness",
+    "expected": "2026-01-29",
+    "actual": "2026-01-29",
+    "confidence": "High",
+    "outcome": "correct"
+  }
+]

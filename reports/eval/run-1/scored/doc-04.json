@@ -1,0 +1,56 @@
+[
+  {
+    "report": "doc-04",
+    "field": "receipt_date",
+    "event_term": null,
+    "expected": "2026-05-06",
+    "actual": "2026-05-06",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-04",
+    "field": "reporter_type",
+    "event_term": null,
+    "expected": 5,
+    "actual": 5,
+    "confidence": "Low",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-04",
+    "field": "patient_age",
+    "event_term": null,
+    "expected": null,
+    "actual": null,
+    "confidence": "Low",
+    "outcome": "both_absent"
+  },
+  {
+    "report": "doc-04",
+    "field": "events.term",
+    "event_term": "Itchy rash on both arms",
+    "expected": "Itchy rash on both arms",
+    "actual": "Itchy rash on both arms",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-04",
+    "field": "events.serious",
+    "event_term": "Itchy rash on both arms",
+    "expected": false,
+    "actual": false,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-04",
+    "field": "events.onset_date",
+    "event_term": "Itchy rash on both arms",
+    "expected": "2026-05-02",
+    "actual": "2026-05-02",
+    "confidence": "High",
+    "outcome": "correct"
+  }
+]

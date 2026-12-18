@@ -1,0 +1,102 @@
+{
+  "run": 2,
+  "reports": [
+    "doc-01",
+    "doc-02",
+    "doc-03",
+    "doc-04",
+    "doc-05",
+    "doc-06",
+    "doc-07",
+    "doc-08",
+    "doc-09",
+    "doc-10"
+  ],
+  "fields": {
+    "receipt_date": {
+      "correct": 10,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "both_absent": 0,
+      "score": 1.0
+    },
+    "reporter_type": {
+      "correct": 10,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "both_absent": 0,
+      "score": 1.0
+    },
+    "patient_age": {
+      "correct": 8,
+      "wrong": 1,
+      "missing": 0,
+      "extra": 0,
+      "both_absent": 1,
+      "score": 0.8888888888888888
+    },
+    "events.term": {
+      "correct": 19,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "both_absent": 0,
+      "score": 1.0
+    },
+    "events.serious": {
+      "correct": 18,
+      "wrong": 0,
+      "missing": 1,
+      "extra": 0,
+      "both_absent": 0,
+      "score": 0.9473684210526315
+    },
+    "events.onset_date": {
+      "correct": 17,
+      "wrong": 2,
+      "missing": 0,
+      "extra": 0,
+      "both_absent": 0,
+      "score": 0.8947368421052632
+    }
+  },
+  "pooled": {
+    "correct": 82,
+    "wrong": 3,
+    "missing": 1,
+    "extra": 0,
+    "both_absent": 1,
+    "score": 0.9534883720930233
+  },
+  "high_confidence_errors": [
+    {
+      "report": "doc-05",
+      "field": "events.onset_date",
+      "event_term": "Hepatic enzyme increased",
+      "expected": "2026-02-03",
+      "actual": "2026-03-02",
+      "confidence": "High",
+      "outcome": "wrong"
+    },
+    {
+      "report": "doc-08",
+      "field": "events.onset_date",
+      "event_term": "Muscle pain",
+      "expected": "2026-06-05",
+      "actual": "2026-05-06",
+      "confidence": "High",
+      "outcome": "wrong"
+    },
+    {
+      "report": "doc-09",
+      "field": "patient_age",
+      "event_term": null,
+      "expected": 0,
+      "actual": 8,
+      "confidence": "High",
+      "outcome": "wrong"
+    }
+  ]
+}

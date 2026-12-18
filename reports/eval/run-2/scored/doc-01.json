@@ -1,0 +1,83 @@
+[
+  {
+    "report": "doc-01",
+    "field": "receipt_date",
+    "event_term": null,
+    "expected": "2026-03-14",
+    "actual": "2026-03-14",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-01",
+    "field": "reporter_type",
+    "event_term": null,
+    "expected": 1,
+    "actual": 1,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-01",
+    "field": "patient_age",
+    "event_term": null,
+    "expected": 54,
+    "actual": 54,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-01",
+    "field": "events.term",
+    "event_term": "Severe headache",
+    "expected": "Severe headache",
+    "actual": "Severe headache",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-01",
+    "field": "events.serious",
+    "event_term": "Severe headache",
+    "expected": false,
+    "actual": false,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-01",
+    "field": "events.onset_date",
+    "event_term": "Severe headache",
+    "expected": "2026-03-10",
+    "actual": "2026-03-10",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-01",
+    "field": "events.term",
+    "event_term": "Blurred vision",
+    "expected": "Blurred vision",
+    "actual": "Blurred vision",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-01",
+    "field": "events.serious",
+    "event_term": "Blurred vision",
+    "expected": false,
+    "actual": false,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-01",
+    "field": "events.onset_date",
+    "event_term": "Blurred vision",
+    "expected": "2026-03-11",
+    "actual": "2026-03-11",
+    "confidence": "High",
+    "outcome": "correct"
+  }
+]

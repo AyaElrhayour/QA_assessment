@@ -1,0 +1,56 @@
+[
+  {
+    "report": "doc-06",
+    "field": "receipt_date",
+    "event_term": null,
+    "expected": "2026-06-01",
+    "actual": "2026-06-01",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-06",
+    "field": "reporter_type",
+    "event_term": null,
+    "expected": 4,
+    "actual": 4,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-06",
+    "field": "patient_age",
+    "event_term": null,
+    "expected": 38,
+    "actual": 38,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-06",
+    "field": "events.term",
+    "event_term": "Severe allergic reaction (anaphylaxis)",
+    "expected": "Severe allergic reaction (anaphylaxis)",
+    "actual": "Severe allergic reaction (anaphylaxis)",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-06",
+    "field": "events.serious",
+    "event_term": "Severe allergic reaction (anaphylaxis)",
+    "expected": true,
+    "actual": true,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-06",
+    "field": "events.onset_date",
+    "event_term": "Severe allergic reaction (anaphylaxis)",
+    "expected": "2026-01-20",
+    "actual": "2026-01-20",
+    "confidence": "High",
+    "outcome": "correct"
+  }
+]

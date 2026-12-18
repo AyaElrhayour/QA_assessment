@@ -1,0 +1,83 @@
+[
+  {
+    "report": "doc-03",
+    "field": "receipt_date",
+    "event_term": null,
+    "expected": "2026-04-22",
+    "actual": "2026-04-22",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-03",
+    "field": "reporter_type",
+    "event_term": null,
+    "expected": 3,
+    "actual": 3,
+    "confidence": "Low",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-03",
+    "field": "patient_age",
+    "event_term": null,
+    "expected": 71,
+    "actual": 71,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-03",
+    "field": "events.term",
+    "event_term": "Shortness of breath",
+    "expected": "Shortness of breath",
+    "actual": "Shortness of breath",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-03",
+    "field": "events.serious",
+    "event_term": "Shortness of breath",
+    "expected": true,
+    "actual": null,
+    "confidence": "Low",
+    "outcome": "missing"
+  },
+  {
+    "report": "doc-03",
+    "field": "events.onset_date",
+    "event_term": "Shortness of breath",
+    "expected": "2026-04-18",
+    "actual": "2026-04-18",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-03",
+    "field": "events.term",
+    "event_term": "Ankle swelling",
+    "expected": "Ankle swelling",
+    "actual": "Ankle swelling",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-03",
+    "field": "events.serious",
+    "event_term": "Ankle swelling",
+    "expected": false,
+    "actual": false,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-03",
+    "field": "events.onset_date",
+    "event_term": "Ankle swelling",
+    "expected": "2026-04-15",
+    "actual": "2026-04-15",
+    "confidence": "High",
+    "outcome": "correct"
+  }
+]

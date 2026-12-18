@@ -1,0 +1,83 @@
+[
+  {
+    "report": "doc-05",
+    "field": "receipt_date",
+    "event_term": null,
+    "expected": "2026-03-18",
+    "actual": "2026-03-18",
+    "confidence": "Low",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-05",
+    "field": "reporter_type",
+    "event_term": null,
+    "expected": 1,
+    "actual": 1,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-05",
+    "field": "patient_age",
+    "event_term": null,
+    "expected": 45,
+    "actual": 45,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-05",
+    "field": "events.term",
+    "event_term": "Hepatic enzyme increased",
+    "expected": "Hepatic enzyme increased",
+    "actual": "Hepatic enzyme increased",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-05",
+    "field": "events.serious",
+    "event_term": "Hepatic enzyme increased",
+    "expected": true,
+    "actual": true,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-05",
+    "field": "events.onset_date",
+    "event_term": "Hepatic enzyme increased",
+    "expected": "2026-02-03",
+    "actual": "2026-03-02",
+    "confidence": "High",
+    "outcome": "wrong"
+  },
+  {
+    "report": "doc-05",
+    "field": "events.term",
+    "event_term": "Fatigue",
+    "expected": "Fatigue",
+    "actual": "Fatigue",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-05",
+    "field": "events.serious",
+    "event_term": "Fatigue",
+    "expected": false,
+    "actual": false,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-05",
+    "field": "events.onset_date",
+    "event_term": "Fatigue",
+    "expected": "2026-02-15",
+    "actual": "2026-02-15",
+    "confidence": "Low",
+    "outcome": "correct"
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "report": "doc-07",
+    "field": "receipt_date",
+    "event_term": null,
+    "expected": "2026-04-15",
+    "actual": "2026-04-15",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-07",
+    "field": "reporter_type",
+    "event_term": null,
+    "expected": 1,
+    "actual": 1,
+    "confidence": "Low",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-07",
+    "field": "patient_age",
+    "event_term": null,
+    "expected": 80,
+    "actual": 80,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-07",
+    "field": "events.term",
+    "event_term": "Fall with hip fracture",
+    "expected": "Fall with hip fracture",
+    "actual": "Fall with hip fracture",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-07",
+    "field": "events.serious",
+    "event_term": "Fall with hip fracture",
+    "expected": true,
+    "actual": true,
+    "confidence": "Low",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-07",
+    "field": "events.onset_date",
+    "event_term": "Fall with hip fracture",
+    "expected": "2026-04-10",
+    "actual": "2026-04-10",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-07",
+    "field": "events.term",
+    "event_term": "Confusion",
+    "expected": "Confusion",
+    "actual": "Confusion",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-07",
+    "field": "events.serious",
+    "event_term": "Confusion",
+    "expected": false,
+    "actual": false,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-07",
+    "field": "events.onset_date",
+    "event_term": "Confusion",
+    "expected": "2026-04-09",
+    "actual": "2026-04-09",
+    "confidence": "High",
+    "outcome": "correct"
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "report": "doc-08",
+    "field": "receipt_date",
+    "event_term": null,
+    "expected": "2026-06-25",
+    "actual": "2026-06-25",
+    "confidence": "Low",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-08",
+    "field": "reporter_type",
+    "event_term": null,
+    "expected": 2,
+    "actual": 2,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-08",
+    "field": "patient_age",
+    "event_term": null,
+    "expected": 59,
+    "actual": 59,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-08",
+    "field": "events.term",
+    "event_term": "Muscle pain",
+    "expected": "Muscle pain",
+    "actual": "Muscle pain",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-08",
+    "field": "events.serious",
+    "event_term": "Muscle pain",
+    "expected": false,
+    "actual": false,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-08",
+    "field": "events.onset_date",
+    "event_term": "Muscle pain",
+    "expected": "2026-06-05",
+    "actual": "2026-05-06",
+    "confidence": "High",
+    "outcome": "wrong"
+  },
+  {
+    "report": "doc-08",
+    "field": "events.term",
+    "event_term": "Dark urine",
+    "expected": "Dark urine",
+    "actual": "Dark urine",
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-08",
+    "field": "events.serious",
+    "event_term": "Dark urine",
+    "expected": true,
+    "actual": true,
+    "confidence": "High",
+    "outcome": "correct"
+  },
+  {
+    "report": "doc-08",
+    "field": "events.onset_date",
+    "event_term": "Dark urine",
+    "expected": "2026-06-20",
+    "actual": "2026-06-20",
+    "confidence": "Low",
+    "outcome": "correct"
+  }
+]
