@@ -1,0 +1,23 @@
+commit: 5917daee2f4b3860564526c8c5efc890d58ebbe8
+command: .venv/bin/python -m pytest --runxfail --finding F-02 -p no:cacheprovider -rA -v 
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python
+rootdir: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, playwright-0.10.0
+collecting ... collected 152 items / 149 deselected / 3 selected
+
+tests/e2e/test_review_workflow.py::test_delete_and_edit_in_one_save[chromium] PASSED [ 33%]
+tests/integration/api/test_patch_events.py::test_delete_and_edit_keeps_rows_by_id PASSED [ 66%]
+tests/integration/storage/test_cases_module.py::test_module_delete_and_edit_keeps_rows_by_id PASSED [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/e2e/test_review_workflow.py::test_delete_and_edit_in_one_save[chromium]
+PASSED tests/integration/api/test_patch_events.py::test_delete_and_edit_keeps_rows_by_id
+PASSED tests/integration/storage/test_cases_module.py::test_module_delete_and_edit_keeps_rows_by_id
+====================== 3 passed, 149 deselected in 2.40s =======================
+
+pytest exit code: 0

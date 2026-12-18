@@ -185,15 +185,10 @@ def _save_events(conn, case_id: str, existing: list[dict], events: list[EventIn]
     if unknown:
         raise FieldErrors([{"field": "events", "message": f"unknown record_id {rid}"} for rid in unknown])
 
-    updates = [e for e in events if e.record_id is not None]
-    if deleted:
-        # Keep the stored rows in step with the list the client sent.
-        for row, ev in zip(existing, updates):
-            _update_event(conn, row["record_id"], ev)
-        conn.executemany("DELETE FROM events WHERE record_id = ?", [(rid,) for rid in deleted])
-    else:
-        for ev in updates:
+    for ev in events:
+        if ev.record_id is not None:
             _update_event(conn, ev.record_id, ev)
+    conn.executemany("DELETE FROM events WHERE record_id = ?", [(rid,) for rid in deleted])
 
     for ev in events:
         if ev.record_id is None:

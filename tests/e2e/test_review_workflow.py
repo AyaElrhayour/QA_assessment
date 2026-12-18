@@ -4,7 +4,7 @@ from playwright.sync_api import Page
 
 from tests.e2e.review_page import ReviewPage
 from tests.support.api import load_document
-from tests.support.defects import known_defect
+from tests.support.defects import fixed_defect
 
 
 def api_case(reviewer, case_id):
@@ -88,7 +88,7 @@ def test_add_event_survives_reload(page: Page, reviewer, seed_case):
     assert api_case(reviewer, case_id)["patient_age"] == 40
 
 
-@known_defect("F-02")
+@fixed_defect("F-02")
 def test_delete_and_edit_in_one_save(page: Page, reviewer, seed_case):
     events = [
         {"term": "Alpha", "serious": False, "onset_date": "2025-01-05"},
