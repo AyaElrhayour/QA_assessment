@@ -12,16 +12,16 @@ Gate: passed.
 | reporter_type | 1.000 | 1.000 | 1.000 | 1.000 - 1.000 |
 | patient_age | 0.889 | 0.889 | 0.889 | 0.889 - 0.889 |
 | events.term | 1.000 | 1.000 | 1.000 | 1.000 - 1.000 |
-| events.serious | 0.947 | 1.000 | 0.947 | 0.947 - 1.000 |
+| events.serious | 0.947 | 0.947 | 0.947 | 0.947 - 0.947 |
 | events.onset_date | 0.895 | 0.895 | 0.895 | 0.895 - 0.895 |
-| **pooled** | 0.953 | 0.965 | 0.953 | 0.953 - 0.965 |
+| **pooled** | 0.953 | 0.953 | 0.953 | 0.953 - 0.953 |
 
 Fields that vary between runs are the nondeterministic ones; the range is reported, not averaged away.
 
 ## Varying cells
 
-- doc-03 events.serious (Shortness of breath): run 1 missing, run 2 correct, run 3 correct
-- doc-07 events.serious (Fall with hip fracture): run 1 correct, run 2 correct, run 3 missing
+- doc-03 events.serious (Shortness of breath): run 1 correct, run 2 correct, run 3 missing
+- doc-07 events.serious (Fall with hip fracture): run 1 missing, run 2 missing, run 3 correct
 
 ## High-confidence errors
 

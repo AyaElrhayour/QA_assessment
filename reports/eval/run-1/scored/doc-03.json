@@ -40,9 +40,9 @@
     "field": "events.serious",
     "event_term": "Shortness of breath",
     "expected": true,
-    "actual": null,
+    "actual": true,
     "confidence": "Low",
-    "outcome": "missing"
+    "outcome": "correct"
   },
   {
     "report": "doc-03",
