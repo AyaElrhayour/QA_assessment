@@ -1,11 +1,11 @@
 """Stored markup must never execute in the case list (F-12, mitigated by the F-09 fix)."""
 
-from tests.support.defects import known_defect
+from tests.support.defects import fixed_defect
 
 PAYLOAD = '<img src=x onerror="window.__xss=1">'
 
 
-@known_defect("F-09")
+@fixed_defect("F-09")
 def test_stored_markup_never_executes(reviewer, page):
     body = {"extraction": {"fields": {
         "receipt_date": {"value": PAYLOAD, "confidence": "High"},

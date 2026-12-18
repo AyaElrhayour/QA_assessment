@@ -60,7 +60,7 @@ def test_reviewer_completes_missing_required_values(reviewer):
     assert got["confidence"]["reporter_type"] == "Reviewed"
 
 
-F09 = defect_marks("F-09")
+F09 = defect_marks("F-09", fixed=True)
 
 
 @pytest.mark.parametrize(
@@ -97,9 +97,9 @@ def _with(key, value):
 @pytest.mark.parametrize(
     "body",
     [
-        pytest.param({"extraction": {"fields": {"events": ["x"]}}}, marks=defect_marks("F-10"), id="event-not-object"),
-        pytest.param(_with("receipt_date", "2025-01-10"), marks=defect_marks("F-10"), id="field-is-string"),
-        pytest.param(_without("patient_age"), marks=defect_marks("F-10"), id="missing-age"),
+        pytest.param({"extraction": {"fields": {"events": ["x"]}}}, marks=defect_marks("F-10", fixed=True), id="event-not-object"),
+        pytest.param(_with("receipt_date", "2025-01-10"), marks=defect_marks("F-10", fixed=True), id="field-is-string"),
+        pytest.param(_without("patient_age"), marks=defect_marks("F-10", fixed=True), id="missing-age"),
     ],
 )
 def test_malformed_extraction_is_422_json(reviewer, body):

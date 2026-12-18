@@ -9,15 +9,18 @@ def _err(field: str, message: str) -> dict:
     return {"field": field, "message": message}
 
 
-def check_case(receipt_date: date | None, reporter_type: int | None, patient_age: int | None) -> list[dict]:
+def check_case(receipt_date: date | None, reporter_type: int | None, patient_age: int | None,
+               *, draft: bool = False) -> list[dict]:
     errors = []
     if receipt_date is None:
-        errors.append(_err("receipt_date", "is required"))
+        if not draft:
+            errors.append(_err("receipt_date", "is required"))
     elif catalog.field_rules("receipt_date").get("not_in_future") and receipt_date > date.today():
         errors.append(_err("receipt_date", "must not be in the future"))
 
     if reporter_type is None:
-        errors.append(_err("reporter_type", "is required"))
+        if not draft:
+            errors.append(_err("reporter_type", "is required"))
     elif reporter_type not in catalog.codelist_ids("reporter_types"):
         errors.append(_err("reporter_type", f"unknown codelist ID {reporter_type}"))
 
@@ -29,16 +32,18 @@ def check_case(receipt_date: date | None, reporter_type: int | None, patient_age
 
 
 def check_event(index: int, term: str | None, serious: bool | None, onset_date: date | None,
-                receipt_date: date | None) -> list[dict]:
+                receipt_date: date | None, *, draft: bool = False) -> list[dict]:
     prefix = f"events[{index}]"
     errors = []
     max_length = catalog.event_rules("term")["max_length"]
-    if not term or not term.strip():
+    if term is None and draft:
+        pass
+    elif not term or not term.strip():
         errors.append(_err(f"{prefix}.term", "is required"))
     elif len(term) > max_length:
         errors.append(_err(f"{prefix}.term", f"must be at most {max_length} characters"))
 
-    if serious is None:
+    if serious is None and not draft:
         errors.append(_err(f"{prefix}.serious", "is required"))
 
     years = catalog.event_rules("onset_date").get("not_before_receipt_date_minus_years")

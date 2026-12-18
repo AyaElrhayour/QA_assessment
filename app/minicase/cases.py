@@ -6,7 +6,7 @@ from datetime import date, datetime, timezone
 
 from . import catalog, validation
 from .errors import ApiError, FieldErrors
-from .models import CasePatch, EventIn, SeedCase
+from .models import CasePatch, EventIn, Extraction, SeedCase
 
 REVIEWED = "Reviewed"
 
@@ -124,28 +124,43 @@ def _confidence(field: dict | None) -> str | None:
     return field.get("confidence") if field else None
 
 
-def create_from_extraction(conn: sqlite3.Connection, extraction: dict) -> str:
-    fields = extraction.get("fields")
-    if not isinstance(fields, dict):
-        raise ApiError(422, "extraction.fields is required", "extraction.fields")
-    scalar_names = ("receipt_date", "reporter_type", "patient_age")
-    confidence = {name: _confidence(fields.get(name)) for name in scalar_names}
-    reporter = _plain(fields.get("reporter_type"))
+def create_from_extraction(conn: sqlite3.Connection, extraction: Extraction) -> str:
+    fields = extraction.fields
+    receipt = fields.receipt_date.value
+    reporter = fields.reporter_type.value
+    age = fields.patient_age.value
+    errors = validation.check_case(receipt, reporter, age, draft=True)
+    for i, ev in enumerate(fields.events):
+        errors += validation.check_event(
+            i, ev.term.value, ev.serious.value, ev.onset_date.value, receipt, draft=True
+        )
+    if errors:
+        raise FieldErrors(errors)
+
+    confidence = {
+        "receipt_date": fields.receipt_date.confidence,
+        "reporter_type": fields.reporter_type.confidence,
+        "patient_age": fields.patient_age.confidence,
+    }
     case_id = _insert_case(
         conn,
-        _plain(fields.get("receipt_date")),
+        _iso(receipt),
         None if reporter is None else str(reporter),
-        _plain(fields.get("patient_age")),
+        age,
         confidence,
     )
-    for ev in fields.get("events") or []:
+    for ev in fields.events:
         _insert_event(
             conn,
             case_id,
-            _plain(ev.get("term")),
-            _plain(ev.get("serious")),
-            _plain(ev.get("onset_date")),
-            {name: _confidence(ev.get(name)) for name in ("term", "serious", "onset_date")},
+            ev.term.value,
+            ev.serious.value,
+            _iso(ev.onset_date.value),
+            {
+                "term": ev.term.confidence,
+                "serious": ev.serious.confidence,
+                "onset_date": ev.onset_date.confidence,
+            },
         )
     return case_id
 

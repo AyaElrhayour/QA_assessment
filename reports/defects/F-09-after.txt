@@ -1,0 +1,33 @@
+commit: b2cb90559eda50f1acab630dd3ff3cf595229efc
+command: .venv/bin/python -m pytest --runxfail --finding F-09 -p no:cacheprovider -rA -v 
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python
+rootdir: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, playwright-0.10.0
+collecting ... collected 152 items / 144 deselected / 8 selected
+
+tests/security/test_markup.py::test_stored_markup_never_executes[chromium] PASSED [ 12%]
+tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[future-receipt] PASSED [ 25%]
+tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[age-121] PASSED [ 37%]
+tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[reporter-6] PASSED [ 50%]
+tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[term-256] PASSED [ 62%]
+tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[html-receipt] PASSED [ 75%]
+tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[age-string] PASSED [ 87%]
+tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[bogus-confidence] PASSED [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/security/test_markup.py::test_stored_markup_never_executes[chromium]
+PASSED tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[future-receipt]
+PASSED tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[age-121]
+PASSED tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[reporter-6]
+PASSED tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[term-256]
+PASSED tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[html-receipt]
+PASSED tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[age-string]
+PASSED tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[bogus-confidence]
+====================== 8 passed, 144 deselected in 1.73s =======================
+
+pytest exit code: 0
