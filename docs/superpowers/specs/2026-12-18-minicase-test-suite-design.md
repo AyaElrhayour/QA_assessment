@@ -27,10 +27,13 @@ extraction eval 15, CI and reproducibility 15, risk and coverage 10.
 - One command that starts an isolated service and runs every required check; GitHub
   Actions runs it on push and pull request and publishes evidence whether it passes or fails.
 - A risk map and README that point at all the evidence.
+- A backend coverage gate (owner's request): statement and branch coverage of
+  `app/minicase/` measured on the running service; the pipeline fails below the threshold.
 
 **Non-goals**
 - Load testing, dashboards, visual screenshot comparison, new features (no points).
-- Backend coverage measurement (optional, no points; only if time is left).
+- Frontend JavaScript coverage (Playwright for Python has no built-in JS coverage; listed
+  as an exclusion).
 
 **Anti-goals (failure even if green)**
 - Editing `catalog.json`, `openapi.yaml`, `documents/`, `expected/` or `app/minicase/extractor.py`.
@@ -226,12 +229,26 @@ null. The test asserts the stored value is never silently `false`.
 
   A crash, a missing report, or the pooled score falling below the bound exits nonzero.
 
-## 8. One command, CI, gates
+## 8. Coverage gate
+
+The launcher starts the service as `coverage run --branch --source=app/minicase -m uvicorn ...`
+with `sigterm = true`, so data is written when the fixture stops the server. Both pytest
+and the eval launch the service under coverage; their data files are combined. Then
+`coverage report --fail-under=N` and an HTML report go to `reports/coverage/`.
+N is set after the first full measured run, a few points below the observed total
+(expected around 90), and the README records the measured value, the threshold and any
+exclusions (e.g. `__init__.py`, unreachable defensive lines marked `# pragma: no cover`
+only with a stated reason). The README also states the limit: coverage shows which lines
+ran, not that they were asserted (F-02's code was executed by passing delete-only tests
+while the defect was live), so the risk map remains the primary evidence.
+
+## 9. One command, CI, gates
 
 - `scripts/run_checks.sh`:
   1. runs pytest (api, storage, ui, eval unit tests) with a JUnit XML report;
   2. runs the eval;
-  3. writes a short Markdown summary.
+  3. combines coverage and applies the `--fail-under` gate;
+  4. writes a short Markdown summary.
 
   The eval still runs when pytest fails, so evidence always exists. The script exits
   nonzero if either step fails.
@@ -246,9 +263,10 @@ null. The test asserts the stored value is never silently `false`.
   - an XPASS on a strict known defect;
   - a service that never becomes healthy;
   - an evaluator crash or missing output;
-  - the eval bound being missed.
+  - the eval bound being missed;
+  - backend coverage below the threshold.
 
-## 9. Risk map and README
+## 10. Risk map and README
 
 - `docs/RISK_MAP.md` maps the four highest risks to requirement, test IDs, test level, and
   observed result, with counts: how many are automated, how many passed. Proposed four:
@@ -268,7 +286,7 @@ null. The test asserts the stored value is never silently `false`.
   - how AI tools were used and one independent check;
   - approximate active time and the next check to add.
 
-## 10. Recorded assumptions (to verify and log in FINDINGS.md)
+## 11. Recorded assumptions (to verify and log in FINDINGS.md)
 
 - For an extraction's reporter type, `value` (the ID) wins over `label`. A non-null value
   must be a codelist ID. A label that disagrees with the value is ignored, not rejected.
@@ -279,8 +297,9 @@ null. The test asserts the stored value is never silently `false`.
 - "8 months" should be age 0 (from `expected/doc-09.json`), so the extractor's 8 is a wrong
   High prediction.
 
-## 11. Left to the builder
+## 12. Left to the builder
 
+- The exact coverage threshold, after the first measured run.
 - Exact library for OpenAPI schema validation (for example `openapi-schema-validator`) and any
   extra test dependencies.
 - Exact text of findings, the release threshold number (after seeing the three runs), and
