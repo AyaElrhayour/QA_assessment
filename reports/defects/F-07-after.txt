@@ -1,9 +1,10 @@
-commit: dfb20902dba1f0d4405b46504c257706faad0217
-command: .venv/bin/python -m pytest --runxfail --finding F-07 -p no:cacheprovider -rA -v 
+commit: 9abb5ba9a5204c675894e59c2939ca1a74c499cc
+worktree: clean
+command: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python -m pytest --runxfail --finding F-07 -p no:cacheprovider -rA -v 
 
 ============================= test session starts ==============================
 platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python
-rootdir: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase
+rootdir: /tmp/claude-1000/s/635146104138/scratchpad/wt-F-07
 configfile: pyproject.toml
 testpaths: tests
 plugins: anyio-4.16.0, playwright-0.10.0
@@ -16,6 +17,6 @@ tests/security/test_roles.py::test_reader_denied_writes[patch] PASSED    [100%]
 =========================== short test summary info ============================
 PASSED tests/e2e/test_ui_defects.py::test_reader_cannot_persist_edit[chromium]
 PASSED tests/security/test_roles.py::test_reader_denied_writes[patch]
-====================== 2 passed, 150 deselected in 2.08s =======================
+====================== 2 passed, 150 deselected in 2.30s =======================
 
 pytest exit code: 0

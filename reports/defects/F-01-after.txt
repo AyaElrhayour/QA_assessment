@@ -1,9 +1,10 @@
-commit: 13edd27ad9f2362fa0e70c83916da8e6266bb63f
-command: .venv/bin/python -m pytest --runxfail --finding F-01 -p no:cacheprovider -rA -v 
+commit: 0ff586d7a8de14b11b894fd0f2d0cd2cf72f5b22
+worktree: clean
+command: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python -m pytest --runxfail --finding F-01 -p no:cacheprovider -rA -v 
 
 ============================= test session starts ==============================
 platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python
-rootdir: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase
+rootdir: /tmp/claude-1000/s/635146104138/scratchpad/wt-F-01
 configfile: pyproject.toml
 testpaths: tests
 plugins: anyio-4.16.0, playwright-0.10.0
@@ -14,6 +15,6 @@ tests/e2e/test_ui_defects.py::test_term_input_limit_matches_catalog[chromium] PA
 ==================================== PASSES ====================================
 =========================== short test summary info ============================
 PASSED tests/e2e/test_ui_defects.py::test_term_input_limit_matches_catalog[chromium]
-====================== 1 passed, 156 deselected in 1.94s =======================
+====================== 1 passed, 156 deselected in 2.30s =======================
 
 pytest exit code: 0

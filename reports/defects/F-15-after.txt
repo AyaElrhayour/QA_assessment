@@ -1,9 +1,10 @@
-commit: e1196cc5c1f417bc50c6e989b13fa0d2344ab162
-command: .venv/bin/python -m pytest --runxfail --finding F-15 -p no:cacheprovider -rA -v 
+commit: c80a5228de3dc1a0851ab1e2210974bb2ea7465c
+worktree: clean
+command: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python -m pytest --runxfail --finding F-15 -p no:cacheprovider -rA -v 
 
 ============================= test session starts ==============================
 platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python
-rootdir: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase
+rootdir: /tmp/claude-1000/s/635146104138/scratchpad/wt-F-15
 configfile: pyproject.toml
 testpaths: tests
 plugins: anyio-4.16.0, playwright-0.10.0
@@ -14,6 +15,6 @@ tests/integration/api/test_create_case.py::test_draft_onset_checked_when_receipt
 ==================================== PASSES ====================================
 =========================== short test summary info ============================
 PASSED tests/integration/api/test_create_case.py::test_draft_onset_checked_when_receipt_completed
-====================== 1 passed, 151 deselected in 1.12s =======================
+====================== 1 passed, 151 deselected in 1.82s =======================
 
 pytest exit code: 0
