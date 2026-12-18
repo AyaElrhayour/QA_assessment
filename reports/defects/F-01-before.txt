@@ -1,0 +1,45 @@
+commit: a860bf03d0e32fd6432143b771e22afa8a2c5320
+command: .venv/bin/python -m pytest --runxfail --finding F-01 -p no:cacheprovider -rA -v 
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python
+rootdir: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, playwright-0.10.0
+collecting ... collected 152 items / 151 deselected / 1 selected
+
+tests/e2e/test_ui_defects.py::test_term_input_limit_matches_catalog[chromium] FAILED [100%]
+
+=================================== FAILURES ===================================
+_______________ test_term_input_limit_matches_catalog[chromium] ________________
+
+page = <Page url='http://127.0.0.1:34383/'>
+seed_case = <function seed_case.<locals>.seed at 0x7a20da835e80>
+
+    @known_defect("F-01")
+    def test_term_input_limit_matches_catalog(page: Page, seed_case):
+        case_id = seed_case()["case_id"]
+        rp = ReviewPage(page)
+        rp.goto()
+        rp.open_case(case_id)
+        page.locator("#add-event").click()
+        term = page.locator("#events tbody tr").last.get_by_label("Reported Term", exact=True)
+>       expect(term).to_have_attribute("maxlength", str(TERM_MAX))
+E       AssertionError: Locator expected to have attribute '255'
+E       Actual value: 500 
+E       Call log:
+E         - Expect "to_have_attribute" locator("#events tbody tr").last.get_by_label("Reported Term", exact=True) with timeout 5000ms
+E         - waiting for locator("#events tbody tr").last.get_by_label("Reported Term", exact=True)
+E           14 × locator resolved to <input type="text" maxlength="500" aria-label="Reported Term"/>
+E              - unexpected value "500"
+E       
+E       Aria snapshot:
+E       - textbox "Reported Term"
+
+tests/e2e/test_ui_defects.py:24: AssertionError
+=========================== short test summary info ============================
+FAILED tests/e2e/test_ui_defects.py::test_term_input_limit_matches_catalog[chromium]
+====================== 1 failed, 151 deselected in 6.97s =======================
+
+pytest exit code: 1

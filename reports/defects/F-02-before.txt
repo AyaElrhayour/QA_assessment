@@ -1,0 +1,125 @@
+commit: a860bf03d0e32fd6432143b771e22afa8a2c5320
+command: .venv/bin/python -m pytest --runxfail --finding F-02 -p no:cacheprovider -rA -v 
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python
+rootdir: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, playwright-0.10.0
+collecting ... collected 152 items / 149 deselected / 3 selected
+
+tests/e2e/test_review_workflow.py::test_delete_and_edit_in_one_save[chromium] FAILED [ 33%]
+tests/integration/api/test_patch_events.py::test_delete_and_edit_keeps_rows_by_id FAILED [ 66%]
+tests/integration/storage/test_cases_module.py::test_module_delete_and_edit_keeps_rows_by_id FAILED [100%]
+
+=================================== FAILURES ===================================
+__________________ test_delete_and_edit_in_one_save[chromium] __________________
+
+page = <Page url='http://127.0.0.1:52797/'>
+reviewer = <tests.support.api.ApiClient object at 0x71b82fa36cf0>
+seed_case = <function seed_case.<locals>.seed at 0x71b82fa3dbc0>
+
+    @known_defect("F-02")
+    def test_delete_and_edit_in_one_save(page: Page, reviewer, seed_case):
+        events = [
+            {"term": "Alpha", "serious": False, "onset_date": "2025-01-05"},
+            {"term": "Bravo", "serious": True, "onset_date": "2025-01-06"},
+            {"term": "Charlie", "serious": False, "onset_date": "2025-01-07"},
+        ]
+        case_id = seed_case(events=events)["case_id"]
+        before = api_events(api_case(reviewer, case_id))
+        ids = {e["term"]: rid for rid, e in before.items()}
+        a, b, c = ids["Alpha"], ids["Bravo"], ids["Charlie"]
+        rp = ReviewPage(page)
+        rp.goto()
+        rp.open_case(case_id)
+        rp.delete_event(b)
+        rp.edit_event(c, term="Charlie edited")
+        assert rp.save() == 200
+        rp.reload_and_open(case_id)
+    
+        expected = {a: before[a], c: {**before[c], "term": "Charlie edited"}}
+>       assert rp.events() == expected
+E       AssertionError: assert {1: {'term': ...'2025-01-07'}} == {1: {'term': ...'2025-01-07'}}
+E         
+E         Differing items:
+E         {1: {'term': 'Charlie edited', 'serious': False, 'onset_date': '2025-01-07'}} != {1: {'term': 'Alpha', 'serious': False, 'onset_date': '2025-01-05'}}
+E         {3: {'term': 'Charlie', 'serious': False, 'onset_date': '2025-01-07'}} != {3: {'term': 'Charlie edited', 'serious': False, 'onset_date': '2025-01-07'}}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/e2e/test_review_workflow.py:111: AssertionError
+____________________ test_delete_and_edit_keeps_rows_by_id _____________________
+
+seed_case = <function seed_case.<locals>.seed at 0x71b82fab4670>
+reviewer = <tests.support.api.ApiClient object at 0x71b82fa36cf0>
+db_path = PosixPath('/tmp/pytest-of-aya-elrhayour/pytest-48/service0/minicase.db')
+
+    @known_defect("F-02")
+    def test_delete_and_edit_keeps_rows_by_id(seed_case, reviewer, db_path):
+        case_id, a, b, c, seeded = _seed_three(seed_case)
+        edited = {"record_id": c, "term": "Rash, generalised", "serious": True, "onset_date": "2025-01-07"}
+        r = _patch(reviewer, case_id, {"deleted_record_ids": [b], "events": [edited]})
+        assert r.status_code == 200, r.text
+        expected = _unchanged(seeded, a) | {c: ("Rash, generalised", True, "2025-01-07")}
+>       _assert_view(reviewer, db_path, case_id, expected, r.json())
+
+tests/integration/api/test_patch_events.py:153: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reviewer = <tests.support.api.ApiClient object at 0x71b82fa36cf0>
+db_path = PosixPath('/tmp/pytest-of-aya-elrhayour/pytest-48/service0/minicase.db')
+case_id = 'MC-0002'
+expected = {4: ('Headache', False, '2025-01-05'), 6: ('Rash, generalised', True, '2025-01-07')}
+response = {'case_id': 'MC-0002', 'receipt_date': '2025-01-10', 'reporter_type': 1, 'patient_age': 40, ...}
+
+    def _assert_view(reviewer, db_path, case_id, expected, response=None):
+        """The API response, a fresh GET and the DB all show exactly `expected`."""
+        if response is not None:
+>           assert _api_view(response) == expected
+E           AssertionError: assert {4: ('Rash, g...'2025-01-07')} == {4: ('Headach...'2025-01-07')}
+E             
+E             Differing items:
+E             {4: ('Rash, generalised', True, '2025-01-07')} != {4: ('Headache', False, '2025-01-05')}
+E             {6: ('Rash', False, '2025-01-07')} != {6: ('Rash, generalised', True, '2025-01-07')}
+E             
+E             Full diff: (-: missing in left side, +: extra in left side)
+E               {...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+tests/integration/api/test_patch_events.py:41: AssertionError
+_________________ test_module_delete_and_edit_keeps_rows_by_id _________________
+
+conn = <sqlite3.Connection object at 0x71b82fac55d0>
+
+    @known_defect("F-02")
+    def test_module_delete_and_edit_keeps_rows_by_id(conn):
+        case_id, a, b, c, seeded = _seed(conn)
+        edit = EventIn(record_id=c, term="Rash, generalised", serious=True, onset_date="2025-01-07")
+        cases.update_case(conn, case_id, CasePatch(events=[edit], deleted_record_ids=[b]))
+        got = _view(cases.get_case(conn, case_id)["events"])
+>       assert got == {a: seeded[a], c: ("Rash, generalised", True, "2025-01-07")}
+E       AssertionError: assert {1: ('Rash, g...'2025-01-07')} == {1: ('Headach...'2025-01-07')}
+E         
+E         Differing items:
+E         {1: ('Rash, generalised', True, '2025-01-07')} != {1: ('Headache', False, '2025-01-05')}
+E         {3: ('Rash', False, '2025-01-07')} != {3: ('Rash, generalised', True, '2025-01-07')}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/integration/storage/test_cases_module.py:59: AssertionError
+=========================== short test summary info ============================
+FAILED tests/e2e/test_review_workflow.py::test_delete_and_edit_in_one_save[chromium]
+FAILED tests/integration/api/test_patch_events.py::test_delete_and_edit_keeps_rows_by_id
+FAILED tests/integration/storage/test_cases_module.py::test_module_delete_and_edit_keeps_rows_by_id
+====================== 3 failed, 149 deselected in 2.25s =======================
+
+pytest exit code: 1

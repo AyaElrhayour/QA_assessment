@@ -1,0 +1,64 @@
+commit: a860bf03d0e32fd6432143b771e22afa8a2c5320
+command: .venv/bin/python -m pytest --runxfail --finding F-03 -p no:cacheprovider -rA -v 
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python
+rootdir: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, playwright-0.10.0
+collecting ... collected 152 items / 149 deselected / 3 selected
+
+tests/integration/api/test_create_case.py::test_reporter_value_wins_over_label FAILED [ 33%]
+tests/integration/storage/test_sqlite_readonly.py::test_extracted_case_stores_reporter_id FAILED [ 66%]
+tests/unit/test_cases_helpers.py::test_plain_reporter_returns_codelist_id FAILED [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_reporter_value_wins_over_label ______________________
+
+reviewer = <tests.support.api.ApiClient object at 0x713a72dbd940>
+
+    @known_defect("F-03")
+    def test_reporter_value_wins_over_label(reviewer):
+        fields = {"reporter_type": {"value": 2, "label": "Lawyer", "confidence": "High"}}
+        r = _create(reviewer, {"extraction": extraction(**fields)})
+        assert r.status_code == 201, r.text
+>       assert r.json()["reporter_type"] == 2
+E       assert 4 == 2
+
+tests/integration/api/test_create_case.py:133: AssertionError
+____________________ test_extracted_case_stores_reporter_id ____________________
+
+reviewer = <tests.support.api.ApiClient object at 0x713a72dbd940>
+extract = <function extract.<locals>.run at 0x713a72be05c0>
+db_path = PosixPath('/tmp/pytest-of-aya-elrhayour/pytest-49/service0/minicase.db')
+
+    @known_defect("F-03")
+    def test_extracted_case_stores_reporter_id(reviewer, extract, db_path):
+        extraction = extract(load_document("doc-01"))
+        r = reviewer.post("/cases", json={"extraction": extraction})
+        assert r.status_code == 201, r.text
+        case_id = r.json()["case_id"]
+>       assert case_row(db_path, case_id)["reporter_type"] == "1"
+E       AssertionError: assert 'Physician' == '1'
+E         
+E         - 1
+E         + Physician
+
+tests/integration/storage/test_sqlite_readonly.py:48: AssertionError
+___________________ test_plain_reporter_returns_codelist_id ____________________
+
+    @known_defect("F-03")
+    def test_plain_reporter_returns_codelist_id():
+>       assert _plain({"value": 2, "label": "Lawyer", "confidence": "High"}) == 2
+E       AssertionError: assert 'Lawyer' == 2
+E        +  where 'Lawyer' = _plain({'value': 2, 'label': 'Lawyer', 'confidence': 'High'})
+
+tests/unit/test_cases_helpers.py:19: AssertionError
+=========================== short test summary info ============================
+FAILED tests/integration/api/test_create_case.py::test_reporter_value_wins_over_label
+FAILED tests/integration/storage/test_sqlite_readonly.py::test_extracted_case_stores_reporter_id
+FAILED tests/unit/test_cases_helpers.py::test_plain_reporter_returns_codelist_id
+====================== 3 failed, 149 deselected in 0.88s =======================
+
+pytest exit code: 1

@@ -1,0 +1,41 @@
+commit: a860bf03d0e32fd6432143b771e22afa8a2c5320
+command: .venv/bin/python -m pytest --runxfail --finding F-15 -p no:cacheprovider -rA -v 
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python
+rootdir: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, playwright-0.10.0
+collecting ... collected 152 items / 151 deselected / 1 selected
+
+tests/integration/api/test_create_case.py::test_draft_onset_checked_when_receipt_completed FAILED [100%]
+
+=================================== FAILURES ===================================
+_______________ test_draft_onset_checked_when_receipt_completed ________________
+
+reviewer = <tests.support.api.ApiClient object at 0x7c28951b5940>
+db_path = PosixPath('/tmp/pytest-of-aya-elrhayour/pytest-59/service0/minicase.db')
+
+    @known_defect("F-15")
+    def test_draft_onset_checked_when_receipt_completed(reviewer, db_path):
+        fields = {
+            "reporter_type": {"value": 1, "label": "Physician", "confidence": "High"},
+            "patient_age": {"value": 40, "confidence": "High"},
+            "events": [event(serious=False, onset="2010-01-01")],
+        }
+        r = _create(reviewer, {"extraction": extraction(**fields)})
+        assert r.status_code == 201, r.text
+        case_id = r.json()["case_id"]
+        p = reviewer.patch(f"/cases/{case_id}", json={"receipt_date": "2025-01-10"})
+>       assert p.status_code == 422, p.text
+E       AssertionError: {"case_id":"MC-0001","receipt_date":"2025-01-10","reporter_type":1,"patient_age":40,"confidence":{"receipt_date":"Reviewed","reporter_type":"High","patient_age":"High"},"events":[{"record_id":1,"term":"Headache","serious":false,"onset_date":"2010-01-01","confidence":{"term":"High","serious":"High","onset_date":"High"}}],"created_at":"2026-12-18T18:58:59+00:00","updated_at":"2026-12-18T18:58:59+00:00"}
+E       assert 200 == 422
+E        +  where 200 = <Response [200]>.status_code
+
+tests/integration/api/test_create_case.py:123: AssertionError
+=========================== short test summary info ============================
+FAILED tests/integration/api/test_create_case.py::test_draft_onset_checked_when_receipt_completed
+====================== 1 failed, 151 deselected in 1.13s =======================
+
+pytest exit code: 1

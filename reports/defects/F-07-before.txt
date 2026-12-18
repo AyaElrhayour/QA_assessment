@@ -1,0 +1,69 @@
+commit: a860bf03d0e32fd6432143b771e22afa8a2c5320
+command: .venv/bin/python -m pytest --runxfail --finding F-07 -p no:cacheprovider -rA -v 
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python
+rootdir: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, playwright-0.10.0
+collecting ... collected 152 items / 150 deselected / 2 selected
+
+tests/e2e/test_ui_defects.py::test_reader_cannot_persist_edit[chromium] FAILED [ 50%]
+tests/security/test_roles.py::test_reader_denied_writes[patch] FAILED    [100%]
+
+=================================== FAILURES ===================================
+__________________ test_reader_cannot_persist_edit[chromium] ___________________
+
+page = <Page url='http://127.0.0.1:50883/'>
+reviewer = <tests.support.api.ApiClient object at 0x722bf6e46cf0>
+seed_case = <function seed_case.<locals>.seed at 0x722bf6e4dbc0>
+
+    @known_defect("F-07")
+    def test_reader_cannot_persist_edit(page: Page, reviewer, seed_case):
+        case_id = seed_case()["case_id"]
+        rp = ReviewPage(page)
+        rp.goto()
+        rp.select_role("Reader")
+        rp.open_case(case_id)
+        rp.set_patient_age("99")
+>       assert rp.save() == 403
+E       assert 200 == 403
+E        +  where 200 = save()
+E        +    where save = <tests.e2e.review_page.ReviewPage object at 0x722bf6e47230>.save
+
+tests/e2e/test_ui_defects.py:35: AssertionError
+_______________________ test_reader_denied_writes[patch] _______________________
+
+reader = <tests.support.api.ApiClient object at 0x722bf6ebdf90>
+seed_case = <function seed_case.<locals>.seed at 0x722bf6ed07d0>
+db_path = PosixPath('/tmp/pytest-of-aya-elrhayour/pytest-52/service0/minicase.db')
+method = 'patch', path = '/cases/{case_id}', body = {'patient_age': 41}
+
+    @pytest.mark.parametrize(
+        "method,path,body",
+        [
+            ("post", "/extract", {"text": load_document("doc-01")}),
+            ("post", "/cases", DRAFT),
+            ("post", "/test-api/seed", DEFAULT_SEED),
+            pytest.param("patch", "/cases/{case_id}", {"patient_age": 41}, marks=defect_marks("F-07")),
+        ],
+        ids=["extract", "create-case", "seed", "patch"],
+    )
+    def test_reader_denied_writes(reader, seed_case, db_path, method, path, body):
+        case_id = seed_case()["case_id"]
+        count_before = case_count(db_path)
+        row_before = case_row(db_path, case_id)
+        r = getattr(reader, method)(path.format(case_id=case_id), json=body)
+>       assert r.status_code == 403, r.text
+E       AssertionError: {"case_id":"MC-0002","receipt_date":"2025-01-10","reporter_type":1,"patient_age":41,"confidence":{"patient_age":"Reviewed"},"events":[{"record_id":3,"term":"Headache","serious":false,"onset_date":"2025-01-05","confidence":{}},{"record_id":4,"term":"Nausea","serious":true,"onset_date":"2025-01-06","confidence":{}}],"created_at":"2026-12-18T18:58:31+00:00","updated_at":"2026-12-18T18:58:31+00:00"}
+E       assert 200 == 403
+E        +  where 200 = <Response [200]>.status_code
+
+tests/security/test_roles.py:39: AssertionError
+=========================== short test summary info ============================
+FAILED tests/e2e/test_ui_defects.py::test_reader_cannot_persist_edit[chromium]
+FAILED tests/security/test_roles.py::test_reader_denied_writes[patch] - Asser...
+====================== 2 failed, 150 deselected in 2.02s =======================
+
+pytest exit code: 1

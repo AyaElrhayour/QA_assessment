@@ -1,0 +1,66 @@
+commit: a860bf03d0e32fd6432143b771e22afa8a2c5320
+command: .venv/bin/python -m pytest --runxfail --finding F-14 -p no:cacheprovider -rA -v 
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python
+rootdir: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, playwright-0.10.0
+collecting ... collected 152 items / 151 deselected / 1 selected
+
+tests/e2e/test_ui_defects.py::test_role_switch_closes_editor[chromium] FAILED [100%]
+
+=================================== FAILURES ===================================
+___________________ test_role_switch_closes_editor[chromium] ___________________
+
+page = <Page url='http://127.0.0.1:52487/'>
+seed_case = <function seed_case.<locals>.seed at 0x77bc9ef35bc0>
+
+    @known_defect("F-14")
+    def test_role_switch_closes_editor(page: Page, seed_case):
+        case_id = seed_case()["case_id"]
+        rp = ReviewPage(page)
+        rp.goto()
+        rp.open_case(case_id)
+        expect(page.locator("#editor")).to_be_visible()
+        rp.select_role("Reader")
+>       expect(page.locator("#editor")).to_be_hidden()
+E       AssertionError: Locator expected to be hidden
+E       Actual value: visible 
+E       Call log:
+E         - Expect "to_be_hidden" locator("#editor") with timeout 5000ms
+E         - waiting for locator("#editor")
+E           14 × locator resolved to <form id="editor" novalidate="">…</form>
+E              - unexpected value "visible"
+E       
+E       Aria snapshot:
+E       - paragraph:
+E         - text: Case
+E         - strong: MC-0001
+E       - text: Receipt Date
+E       - textbox "Receipt Date": 2025-01-10
+E       - text: Reporter Type
+E       - combobox "Reporter Type":
+E         - option "Select…"
+E         - option "Physician" [selected]
+E         - option "Pharmacist"
+E         - option "Other Health Professional"
+E         - option "Lawyer"
+E         - option "Consumer"
+E       - text: Patient Age
+E       - spinbutton "Patient Age": "40"
+E       - heading "Events" [level=3]
+E       - table:
+E         - rowgroup
+E         - rowgroup
+E       - button "Add event"
+E       - button "Save"
+E       - status
+
+tests/e2e/test_ui_defects.py:50: AssertionError
+=========================== short test summary info ============================
+FAILED tests/e2e/test_ui_defects.py::test_role_switch_closes_editor[chromium]
+====================== 1 failed, 151 deselected in 7.21s =======================
+
+pytest exit code: 1

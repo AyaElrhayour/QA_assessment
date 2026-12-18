@@ -1,0 +1,86 @@
+commit: a860bf03d0e32fd6432143b771e22afa8a2c5320
+command: .venv/bin/python -m pytest --runxfail --finding F-10 -p no:cacheprovider -rA -v 
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python
+rootdir: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, playwright-0.10.0
+collecting ... collected 152 items / 149 deselected / 3 selected
+
+tests/integration/api/test_create_case.py::test_malformed_extraction_is_422_json[event-not-object] FAILED [ 33%]
+tests/integration/api/test_create_case.py::test_malformed_extraction_is_422_json[field-is-string] FAILED [ 66%]
+tests/integration/api/test_create_case.py::test_malformed_extraction_is_422_json[missing-age] FAILED [100%]
+
+=================================== FAILURES ===================================
+___________ test_malformed_extraction_is_422_json[event-not-object] ____________
+
+reviewer = <tests.support.api.ApiClient object at 0x7b8dc47cb0e0>
+body = {'extraction': {'fields': {'events': ['x']}}}
+
+    @pytest.mark.parametrize(
+        "body",
+        [
+            pytest.param({"extraction": {"fields": {"events": ["x"]}}}, marks=defect_marks("F-10"), id="event-not-object"),
+            pytest.param(_with("receipt_date", "2025-01-10"), marks=defect_marks("F-10"), id="field-is-string"),
+            pytest.param(_without("patient_age"), marks=defect_marks("F-10"), id="missing-age"),
+        ],
+    )
+    def test_malformed_extraction_is_422_json(reviewer, body):
+        r = _create(reviewer, body)
+>       assert r.status_code == 422, r.text
+E       AssertionError: Internal Server Error
+E       assert 500 == 422
+E        +  where 500 = <Response [500]>.status_code
+
+tests/integration/api/test_create_case.py:107: AssertionError
+____________ test_malformed_extraction_is_422_json[field-is-string] ____________
+
+reviewer = <tests.support.api.ApiClient object at 0x7b8dc47cb0e0>
+body = {'extraction': {'fields': {'receipt_date': '2025-01-10', 'reporter_type': {'value': 1, 'label': 'Physician', 'confiden...'}, 'serious': {'value': False, 'confidence': 'High'}, 'onset_date': {'value': '2025-01-02', 'confidence': 'High'}}]}}}
+
+    @pytest.mark.parametrize(
+        "body",
+        [
+            pytest.param({"extraction": {"fields": {"events": ["x"]}}}, marks=defect_marks("F-10"), id="event-not-object"),
+            pytest.param(_with("receipt_date", "2025-01-10"), marks=defect_marks("F-10"), id="field-is-string"),
+            pytest.param(_without("patient_age"), marks=defect_marks("F-10"), id="missing-age"),
+        ],
+    )
+    def test_malformed_extraction_is_422_json(reviewer, body):
+        r = _create(reviewer, body)
+>       assert r.status_code == 422, r.text
+E       AssertionError: Internal Server Error
+E       assert 500 == 422
+E        +  where 500 = <Response [500]>.status_code
+
+tests/integration/api/test_create_case.py:107: AssertionError
+______________ test_malformed_extraction_is_422_json[missing-age] ______________
+
+reviewer = <tests.support.api.ApiClient object at 0x7b8dc47cb0e0>
+body = {'extraction': {'fields': {'receipt_date': {'value': '2025-01-10', 'confidence': 'High'}, 'reporter_type': {'value': 1...'}, 'serious': {'value': False, 'confidence': 'High'}, 'onset_date': {'value': '2025-01-02', 'confidence': 'High'}}]}}}
+
+    @pytest.mark.parametrize(
+        "body",
+        [
+            pytest.param({"extraction": {"fields": {"events": ["x"]}}}, marks=defect_marks("F-10"), id="event-not-object"),
+            pytest.param(_with("receipt_date", "2025-01-10"), marks=defect_marks("F-10"), id="field-is-string"),
+            pytest.param(_without("patient_age"), marks=defect_marks("F-10"), id="missing-age"),
+        ],
+    )
+    def test_malformed_extraction_is_422_json(reviewer, body):
+        r = _create(reviewer, body)
+>       assert r.status_code == 422, r.text
+E       AssertionError: {"case_id":"MC-0001","receipt_date":"2025-01-10","reporter_type":1,"patient_age":null,"confidence":{"receipt_date":"High","reporter_type":"High","patient_age":null},"events":[{"record_id":1,"term":"Headache","serious":false,"onset_date":"2025-01-02","confidence":{"term":"High","serious":"High","onset_date":"High"}}],"created_at":"2026-12-18T18:58:37+00:00","updated_at":"2026-12-18T18:58:37+00:00"}
+E       assert 201 == 422
+E        +  where 201 = <Response [201]>.status_code
+
+tests/integration/api/test_create_case.py:107: AssertionError
+=========================== short test summary info ============================
+FAILED tests/integration/api/test_create_case.py::test_malformed_extraction_is_422_json[event-not-object]
+FAILED tests/integration/api/test_create_case.py::test_malformed_extraction_is_422_json[field-is-string]
+FAILED tests/integration/api/test_create_case.py::test_malformed_extraction_is_422_json[missing-age]
+====================== 3 failed, 149 deselected in 1.11s =======================
+
+pytest exit code: 1

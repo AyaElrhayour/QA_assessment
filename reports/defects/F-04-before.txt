@@ -1,0 +1,51 @@
+commit: a860bf03d0e32fd6432143b771e22afa8a2c5320
+command: .venv/bin/python -m pytest --runxfail --finding F-04 -p no:cacheprovider -rA -v 
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python
+rootdir: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, playwright-0.10.0
+collecting ... collected 152 items / 150 deselected / 2 selected
+
+tests/integration/api/test_patch_events.py::test_age_saved_with_event_change FAILED [ 50%]
+tests/integration/storage/test_cases_module.py::test_module_age_saved_with_event_change FAILED [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_age_saved_with_event_change _______________________
+
+seed_case = <function seed_case.<locals>.seed at 0x793a08d39d20>
+reviewer = <tests.support.api.ApiClient object at 0x793a08fad940>
+db_path = PosixPath('/tmp/pytest-of-aya-elrhayour/pytest-50/service0/minicase.db')
+
+    @known_defect("F-04")
+    def test_age_saved_with_event_change(seed_case, reviewer, db_path):
+        case = seed_case()
+        case_id = case["case_id"]
+        new = {"term": "Dizziness", "serious": False, "onset_date": "2025-01-09"}
+        r = _patch(reviewer, case_id, {"patient_age": 77, "events": [new]})
+        assert r.status_code == 200, r.text
+>       assert r.json()["patient_age"] == 77
+E       assert 40 == 77
+
+tests/integration/api/test_patch_events.py:164: AssertionError
+___________________ test_module_age_saved_with_event_change ____________________
+
+conn = <sqlite3.Connection object at 0x793a08db4220>
+
+    @known_defect("F-04")
+    def test_module_age_saved_with_event_change(conn):
+        case_id, *_ = _seed(conn)
+        new = EventIn(term="Dizziness", serious=False, onset_date="2025-01-09")
+        cases.update_case(conn, case_id, CasePatch(patient_age=77, events=[new]))
+>       assert cases.get_case(conn, case_id)["patient_age"] == 77
+E       assert 40 == 77
+
+tests/integration/storage/test_cases_module.py:67: AssertionError
+=========================== short test summary info ============================
+FAILED tests/integration/api/test_patch_events.py::test_age_saved_with_event_change
+FAILED tests/integration/storage/test_cases_module.py::test_module_age_saved_with_event_change
+====================== 2 failed, 150 deselected in 1.10s =======================
+
+pytest exit code: 1

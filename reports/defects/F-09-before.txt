@@ -1,0 +1,296 @@
+commit: a860bf03d0e32fd6432143b771e22afa8a2c5320
+command: .venv/bin/python -m pytest --runxfail --finding F-09 -p no:cacheprovider -rA -v 
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python
+rootdir: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, playwright-0.10.0
+collecting ... collected 152 items / 144 deselected / 8 selected
+
+tests/security/test_markup.py::test_stored_markup_never_executes[chromium] FAILED [ 12%]
+tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[future-receipt] FAILED [ 25%]
+tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[age-121] FAILED [ 37%]
+tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[reporter-6] FAILED [ 50%]
+tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[term-256] FAILED [ 62%]
+tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[html-receipt] FAILED [ 75%]
+tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[age-string] FAILED [ 87%]
+tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[bogus-confidence] FAILED [100%]
+
+=================================== FAILURES ===================================
+_________________ test_stored_markup_never_executes[chromium] __________________
+
+reviewer = <tests.support.api.ApiClient object at 0x716fcfaab0e0>
+page = <Page url='http://127.0.0.1:44561/'>
+
+    @known_defect("F-09")
+    def test_stored_markup_never_executes(reviewer, page):
+        body = {"extraction": {"fields": {
+            "receipt_date": {"value": PAYLOAD, "confidence": "High"},
+            "reporter_type": {"value": None, "label": None, "confidence": "Low"},
+            "patient_age": {"value": None, "confidence": "Low"},
+            "events": [],
+        }}}
+        r = reviewer.post("/cases", json=body)
+        if r.status_code == 201:
+            case_id = r.json()["case_id"]
+            page.goto("/")
+            row = page.locator(f'tr[data-case-id="{case_id}"]')
+            row.wait_for(state="visible")
+>           assert page.evaluate("window.__xss") is None
+E           AssertionError: assert 1 is None
+E            +  where 1 = evaluate('window.__xss')
+E            +    where evaluate = <Page url='http://127.0.0.1:44561/'>.evaluate
+
+tests/security/test_markup.py:22: AssertionError
+___ test_invalid_supplied_value_rejected_and_no_case_created[future-receipt] ___
+
+reviewer = <tests.support.api.ApiClient object at 0x716fcfaab0e0>
+db_path = PosixPath('/tmp/pytest-of-aya-elrhayour/pytest-54/service0/minicase.db')
+fields = {'receipt_date': {'value': '2999-01-01', 'confidence': 'High'}}
+
+    @pytest.mark.parametrize(
+        "fields",
+        [
+            pytest.param({"receipt_date": {"value": "2999-01-01", "confidence": "High"}}, marks=F09, id="future-receipt"),
+            pytest.param({"patient_age": {"value": 121, "confidence": "High"}}, marks=F09, id="age-121"),
+            pytest.param({"reporter_type": {"value": 6, "label": None, "confidence": "High"}}, marks=F09, id="reporter-6"),
+            pytest.param({"events": [event(term="x" * 256)]}, marks=F09, id="term-256"),
+            pytest.param({"receipt_date": {"value": "<img src=x>", "confidence": "High"}}, marks=F09, id="html-receipt"),
+            pytest.param({"patient_age": {"value": "fifty", "confidence": "High"}}, marks=F09, id="age-string"),
+            pytest.param({"patient_age": {"value": 40, "confidence": "Bogus"}}, marks=F09, id="bogus-confidence"),
+        ],
+    )
+    def test_invalid_supplied_value_rejected_and_no_case_created(reviewer, db_path, fields):
+        before = case_count(db_path)
+        r = _create(reviewer, {"extraction": extraction(**fields)})
+>       assert_matches_contract(r, "/cases", "post", 422)
+
+tests/integration/api/test_create_case.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <Response [201]>, path = '/cases', method = 'post', status = 422
+
+    def assert_matches_contract(resp: requests.Response, path: str, method: str, status: int) -> None:
+>       assert resp.status_code == status, f"expected {status}, got {resp.status_code}: {resp.text}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: expected 422, got 201: {"case_id":"MC-0002","receipt_date":"2999-01-01","reporter_type":null,"patient_age":null,"confidence":{"receipt_date":"High","reporter_type":"Low","patient_age":"Low"},"events":[],"created_at":"2026-12-18T18:58:35+00:00","updated_at":"2026-12-18T18:58:35+00:00"}
+
+tests/support/contract.py:19: AssertionError
+______ test_invalid_supplied_value_rejected_and_no_case_created[age-121] _______
+
+reviewer = <tests.support.api.ApiClient object at 0x716fcfaab0e0>
+db_path = PosixPath('/tmp/pytest-of-aya-elrhayour/pytest-54/service0/minicase.db')
+fields = {'patient_age': {'value': 121, 'confidence': 'High'}}
+
+    @pytest.mark.parametrize(
+        "fields",
+        [
+            pytest.param({"receipt_date": {"value": "2999-01-01", "confidence": "High"}}, marks=F09, id="future-receipt"),
+            pytest.param({"patient_age": {"value": 121, "confidence": "High"}}, marks=F09, id="age-121"),
+            pytest.param({"reporter_type": {"value": 6, "label": None, "confidence": "High"}}, marks=F09, id="reporter-6"),
+            pytest.param({"events": [event(term="x" * 256)]}, marks=F09, id="term-256"),
+            pytest.param({"receipt_date": {"value": "<img src=x>", "confidence": "High"}}, marks=F09, id="html-receipt"),
+            pytest.param({"patient_age": {"value": "fifty", "confidence": "High"}}, marks=F09, id="age-string"),
+            pytest.param({"patient_age": {"value": 40, "confidence": "Bogus"}}, marks=F09, id="bogus-confidence"),
+        ],
+    )
+    def test_invalid_supplied_value_rejected_and_no_case_created(reviewer, db_path, fields):
+        before = case_count(db_path)
+        r = _create(reviewer, {"extraction": extraction(**fields)})
+>       assert_matches_contract(r, "/cases", "post", 422)
+
+tests/integration/api/test_create_case.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <Response [201]>, path = '/cases', method = 'post', status = 422
+
+    def assert_matches_contract(resp: requests.Response, path: str, method: str, status: int) -> None:
+>       assert resp.status_code == status, f"expected {status}, got {resp.status_code}: {resp.text}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: expected 422, got 201: {"case_id":"MC-0003","receipt_date":null,"reporter_type":null,"patient_age":121,"confidence":{"receipt_date":"Low","reporter_type":"Low","patient_age":"High"},"events":[],"created_at":"2026-12-18T18:58:35+00:00","updated_at":"2026-12-18T18:58:35+00:00"}
+
+tests/support/contract.py:19: AssertionError
+_____ test_invalid_supplied_value_rejected_and_no_case_created[reporter-6] _____
+
+reviewer = <tests.support.api.ApiClient object at 0x716fcfaab0e0>
+db_path = PosixPath('/tmp/pytest-of-aya-elrhayour/pytest-54/service0/minicase.db')
+fields = {'reporter_type': {'value': 6, 'label': None, 'confidence': 'High'}}
+
+    @pytest.mark.parametrize(
+        "fields",
+        [
+            pytest.param({"receipt_date": {"value": "2999-01-01", "confidence": "High"}}, marks=F09, id="future-receipt"),
+            pytest.param({"patient_age": {"value": 121, "confidence": "High"}}, marks=F09, id="age-121"),
+            pytest.param({"reporter_type": {"value": 6, "label": None, "confidence": "High"}}, marks=F09, id="reporter-6"),
+            pytest.param({"events": [event(term="x" * 256)]}, marks=F09, id="term-256"),
+            pytest.param({"receipt_date": {"value": "<img src=x>", "confidence": "High"}}, marks=F09, id="html-receipt"),
+            pytest.param({"patient_age": {"value": "fifty", "confidence": "High"}}, marks=F09, id="age-string"),
+            pytest.param({"patient_age": {"value": 40, "confidence": "Bogus"}}, marks=F09, id="bogus-confidence"),
+        ],
+    )
+    def test_invalid_supplied_value_rejected_and_no_case_created(reviewer, db_path, fields):
+        before = case_count(db_path)
+        r = _create(reviewer, {"extraction": extraction(**fields)})
+>       assert_matches_contract(r, "/cases", "post", 422)
+
+tests/integration/api/test_create_case.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <Response [201]>, path = '/cases', method = 'post', status = 422
+
+    def assert_matches_contract(resp: requests.Response, path: str, method: str, status: int) -> None:
+>       assert resp.status_code == status, f"expected {status}, got {resp.status_code}: {resp.text}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: expected 422, got 201: {"case_id":"MC-0004","receipt_date":null,"reporter_type":null,"patient_age":null,"confidence":{"receipt_date":"Low","reporter_type":"High","patient_age":"Low"},"events":[],"created_at":"2026-12-18T18:58:35+00:00","updated_at":"2026-12-18T18:58:35+00:00"}
+
+tests/support/contract.py:19: AssertionError
+______ test_invalid_supplied_value_rejected_and_no_case_created[term-256] ______
+
+reviewer = <tests.support.api.ApiClient object at 0x716fcfaab0e0>
+db_path = PosixPath('/tmp/pytest-of-aya-elrhayour/pytest-54/service0/minicase.db')
+fields = {'events': [{'term': {'value': 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...gh'}, 'serious': {'value': False, 'confidence': 'High'}, 'onset_date': {'value': '2025-01-02', 'confidence': 'High'}}]}
+
+    @pytest.mark.parametrize(
+        "fields",
+        [
+            pytest.param({"receipt_date": {"value": "2999-01-01", "confidence": "High"}}, marks=F09, id="future-receipt"),
+            pytest.param({"patient_age": {"value": 121, "confidence": "High"}}, marks=F09, id="age-121"),
+            pytest.param({"reporter_type": {"value": 6, "label": None, "confidence": "High"}}, marks=F09, id="reporter-6"),
+            pytest.param({"events": [event(term="x" * 256)]}, marks=F09, id="term-256"),
+            pytest.param({"receipt_date": {"value": "<img src=x>", "confidence": "High"}}, marks=F09, id="html-receipt"),
+            pytest.param({"patient_age": {"value": "fifty", "confidence": "High"}}, marks=F09, id="age-string"),
+            pytest.param({"patient_age": {"value": 40, "confidence": "Bogus"}}, marks=F09, id="bogus-confidence"),
+        ],
+    )
+    def test_invalid_supplied_value_rejected_and_no_case_created(reviewer, db_path, fields):
+        before = case_count(db_path)
+        r = _create(reviewer, {"extraction": extraction(**fields)})
+>       assert_matches_contract(r, "/cases", "post", 422)
+
+tests/integration/api/test_create_case.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <Response [201]>, path = '/cases', method = 'post', status = 422
+
+    def assert_matches_contract(resp: requests.Response, path: str, method: str, status: int) -> None:
+>       assert resp.status_code == status, f"expected {status}, got {resp.status_code}: {resp.text}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: expected 422, got 201: {"case_id":"MC-0005","receipt_date":null,"reporter_type":null,"patient_age":null,"confidence":{"receipt_date":"Low","reporter_type":"Low","patient_age":"Low"},"events":[{"record_id":1,"term":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","serious":false,"onset_date":"2025-01-02","confidence":{"term":"High","serious":"High","onset_date":"High"}}],"created_at":"2026-12-18T18:58:35+00:00","updated_at":"2026-12-18T18:58:35+00:00"}
+
+tests/support/contract.py:19: AssertionError
+____ test_invalid_supplied_value_rejected_and_no_case_created[html-receipt] ____
+
+reviewer = <tests.support.api.ApiClient object at 0x716fcfaab0e0>
+db_path = PosixPath('/tmp/pytest-of-aya-elrhayour/pytest-54/service0/minicase.db')
+fields = {'receipt_date': {'value': '<img src=x>', 'confidence': 'High'}}
+
+    @pytest.mark.parametrize(
+        "fields",
+        [
+            pytest.param({"receipt_date": {"value": "2999-01-01", "confidence": "High"}}, marks=F09, id="future-receipt"),
+            pytest.param({"patient_age": {"value": 121, "confidence": "High"}}, marks=F09, id="age-121"),
+            pytest.param({"reporter_type": {"value": 6, "label": None, "confidence": "High"}}, marks=F09, id="reporter-6"),
+            pytest.param({"events": [event(term="x" * 256)]}, marks=F09, id="term-256"),
+            pytest.param({"receipt_date": {"value": "<img src=x>", "confidence": "High"}}, marks=F09, id="html-receipt"),
+            pytest.param({"patient_age": {"value": "fifty", "confidence": "High"}}, marks=F09, id="age-string"),
+            pytest.param({"patient_age": {"value": 40, "confidence": "Bogus"}}, marks=F09, id="bogus-confidence"),
+        ],
+    )
+    def test_invalid_supplied_value_rejected_and_no_case_created(reviewer, db_path, fields):
+        before = case_count(db_path)
+        r = _create(reviewer, {"extraction": extraction(**fields)})
+>       assert_matches_contract(r, "/cases", "post", 422)
+
+tests/integration/api/test_create_case.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <Response [201]>, path = '/cases', method = 'post', status = 422
+
+    def assert_matches_contract(resp: requests.Response, path: str, method: str, status: int) -> None:
+>       assert resp.status_code == status, f"expected {status}, got {resp.status_code}: {resp.text}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: expected 422, got 201: {"case_id":"MC-0006","receipt_date":"<img src=x>","reporter_type":null,"patient_age":null,"confidence":{"receipt_date":"High","reporter_type":"Low","patient_age":"Low"},"events":[],"created_at":"2026-12-18T18:58:35+00:00","updated_at":"2026-12-18T18:58:35+00:00"}
+
+tests/support/contract.py:19: AssertionError
+_____ test_invalid_supplied_value_rejected_and_no_case_created[age-string] _____
+
+reviewer = <tests.support.api.ApiClient object at 0x716fcfaab0e0>
+db_path = PosixPath('/tmp/pytest-of-aya-elrhayour/pytest-54/service0/minicase.db')
+fields = {'patient_age': {'value': 'fifty', 'confidence': 'High'}}
+
+    @pytest.mark.parametrize(
+        "fields",
+        [
+            pytest.param({"receipt_date": {"value": "2999-01-01", "confidence": "High"}}, marks=F09, id="future-receipt"),
+            pytest.param({"patient_age": {"value": 121, "confidence": "High"}}, marks=F09, id="age-121"),
+            pytest.param({"reporter_type": {"value": 6, "label": None, "confidence": "High"}}, marks=F09, id="reporter-6"),
+            pytest.param({"events": [event(term="x" * 256)]}, marks=F09, id="term-256"),
+            pytest.param({"receipt_date": {"value": "<img src=x>", "confidence": "High"}}, marks=F09, id="html-receipt"),
+            pytest.param({"patient_age": {"value": "fifty", "confidence": "High"}}, marks=F09, id="age-string"),
+            pytest.param({"patient_age": {"value": 40, "confidence": "Bogus"}}, marks=F09, id="bogus-confidence"),
+        ],
+    )
+    def test_invalid_supplied_value_rejected_and_no_case_created(reviewer, db_path, fields):
+        before = case_count(db_path)
+        r = _create(reviewer, {"extraction": extraction(**fields)})
+>       assert_matches_contract(r, "/cases", "post", 422)
+
+tests/integration/api/test_create_case.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <Response [201]>, path = '/cases', method = 'post', status = 422
+
+    def assert_matches_contract(resp: requests.Response, path: str, method: str, status: int) -> None:
+>       assert resp.status_code == status, f"expected {status}, got {resp.status_code}: {resp.text}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: expected 422, got 201: {"case_id":"MC-0007","receipt_date":null,"reporter_type":null,"patient_age":"fifty","confidence":{"receipt_date":"Low","reporter_type":"Low","patient_age":"High"},"events":[],"created_at":"2026-12-18T18:58:35+00:00","updated_at":"2026-12-18T18:58:35+00:00"}
+
+tests/support/contract.py:19: AssertionError
+__ test_invalid_supplied_value_rejected_and_no_case_created[bogus-confidence] __
+
+reviewer = <tests.support.api.ApiClient object at 0x716fcfaab0e0>
+db_path = PosixPath('/tmp/pytest-of-aya-elrhayour/pytest-54/service0/minicase.db')
+fields = {'patient_age': {'value': 40, 'confidence': 'Bogus'}}
+
+    @pytest.mark.parametrize(
+        "fields",
+        [
+            pytest.param({"receipt_date": {"value": "2999-01-01", "confidence": "High"}}, marks=F09, id="future-receipt"),
+            pytest.param({"patient_age": {"value": 121, "confidence": "High"}}, marks=F09, id="age-121"),
+            pytest.param({"reporter_type": {"value": 6, "label": None, "confidence": "High"}}, marks=F09, id="reporter-6"),
+            pytest.param({"events": [event(term="x" * 256)]}, marks=F09, id="term-256"),
+            pytest.param({"receipt_date": {"value": "<img src=x>", "confidence": "High"}}, marks=F09, id="html-receipt"),
+            pytest.param({"patient_age": {"value": "fifty", "confidence": "High"}}, marks=F09, id="age-string"),
+            pytest.param({"patient_age": {"value": 40, "confidence": "Bogus"}}, marks=F09, id="bogus-confidence"),
+        ],
+    )
+    def test_invalid_supplied_value_rejected_and_no_case_created(reviewer, db_path, fields):
+        before = case_count(db_path)
+        r = _create(reviewer, {"extraction": extraction(**fields)})
+>       assert_matches_contract(r, "/cases", "post", 422)
+
+tests/integration/api/test_create_case.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <Response [201]>, path = '/cases', method = 'post', status = 422
+
+    def assert_matches_contract(resp: requests.Response, path: str, method: str, status: int) -> None:
+>       assert resp.status_code == status, f"expected {status}, got {resp.status_code}: {resp.text}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: expected 422, got 201: {"case_id":"MC-0008","receipt_date":null,"reporter_type":null,"patient_age":40,"confidence":{"receipt_date":"Low","reporter_type":"Low","patient_age":"Bogus"},"events":[],"created_at":"2026-12-18T18:58:35+00:00","updated_at":"2026-12-18T18:58:35+00:00"}
+
+tests/support/contract.py:19: AssertionError
+=========================== short test summary info ============================
+FAILED tests/security/test_markup.py::test_stored_markup_never_executes[chromium]
+FAILED tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[future-receipt]
+FAILED tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[age-121]
+FAILED tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[reporter-6]
+FAILED tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[term-256]
+FAILED tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[html-receipt]
+FAILED tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[age-string]
+FAILED tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[bogus-confidence]
+====================== 8 failed, 144 deselected in 2.11s =======================
+
+pytest exit code: 1

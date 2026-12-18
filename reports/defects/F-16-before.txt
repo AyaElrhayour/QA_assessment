@@ -1,0 +1,116 @@
+commit: a860bf03d0e32fd6432143b771e22afa8a2c5320
+command: .venv/bin/python -m pytest --runxfail --finding F-16 -p no:cacheprovider -rA -v 
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python
+rootdir: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, playwright-0.10.0
+collecting ... collected 152 items / 149 deselected / 3 selected
+
+tests/integration/api/test_catalog_rules.py::test_strict_integer_types[age-bool] FAILED [ 33%]
+tests/integration/api/test_catalog_rules.py::test_strict_integer_types[reporter-string] FAILED [ 66%]
+tests/integration/api/test_catalog_rules.py::test_strict_integer_types[event-serious-string] FAILED [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_strict_integer_types[age-bool] ______________________
+
+reviewer = <tests.support.api.ApiClient object at 0x7adf7afaf0e0>
+seed_case = <function seed_case.<locals>.seed at 0x7adf7ad39d20>
+db_path = PosixPath('/tmp/pytest-of-aya-elrhayour/pytest-60/service0/minicase.db')
+body = {'patient_age': True}
+
+    @pytest.mark.parametrize(
+        "body",
+        [
+            pytest.param({"patient_age": True}, id="age-bool", marks=defect_marks("F-16")),
+            pytest.param({"reporter_type": "2"}, id="reporter-string", marks=defect_marks("F-16")),
+            pytest.param(
+                {"events": [{"term": "X", "serious": "yes"}]}, id="event-serious-string",
+                marks=defect_marks("F-16"),
+            ),
+        ],
+    )
+    def test_strict_integer_types(reviewer, seed_case, db_path, body):
+        case_id = seed_case()["case_id"]
+        row_before = case_row(db_path, case_id)
+        events_before = event_rows(db_path, case_id)
+        api_before = _get(reviewer, case_id)
+    
+        r = _patch(reviewer, case_id, body)
+>       assert r.status_code == 422, r.text
+E       AssertionError: {"case_id":"MC-0001","receipt_date":"2025-01-10","reporter_type":1,"patient_age":1,"confidence":{"patient_age":"Reviewed"},"events":[{"record_id":1,"term":"Headache","serious":false,"onset_date":"2025-01-05","confidence":{}},{"record_id":2,"term":"Nausea","serious":true,"onset_date":"2025-01-06","confidence":{}}],"created_at":"2026-12-18T18:59:01+00:00","updated_at":"2026-12-18T18:59:01+00:00"}
+E       assert 200 == 422
+E        +  where 200 = <Response [200]>.status_code
+
+tests/integration/api/test_catalog_rules.py:151: AssertionError
+__________________ test_strict_integer_types[reporter-string] __________________
+
+reviewer = <tests.support.api.ApiClient object at 0x7adf7afaf0e0>
+seed_case = <function seed_case.<locals>.seed at 0x7adf7ad845c0>
+db_path = PosixPath('/tmp/pytest-of-aya-elrhayour/pytest-60/service0/minicase.db')
+body = {'reporter_type': '2'}
+
+    @pytest.mark.parametrize(
+        "body",
+        [
+            pytest.param({"patient_age": True}, id="age-bool", marks=defect_marks("F-16")),
+            pytest.param({"reporter_type": "2"}, id="reporter-string", marks=defect_marks("F-16")),
+            pytest.param(
+                {"events": [{"term": "X", "serious": "yes"}]}, id="event-serious-string",
+                marks=defect_marks("F-16"),
+            ),
+        ],
+    )
+    def test_strict_integer_types(reviewer, seed_case, db_path, body):
+        case_id = seed_case()["case_id"]
+        row_before = case_row(db_path, case_id)
+        events_before = event_rows(db_path, case_id)
+        api_before = _get(reviewer, case_id)
+    
+        r = _patch(reviewer, case_id, body)
+>       assert r.status_code == 422, r.text
+E       AssertionError: {"case_id":"MC-0002","receipt_date":"2025-01-10","reporter_type":2,"patient_age":40,"confidence":{"reporter_type":"Reviewed"},"events":[{"record_id":3,"term":"Headache","serious":false,"onset_date":"2025-01-05","confidence":{}},{"record_id":4,"term":"Nausea","serious":true,"onset_date":"2025-01-06","confidence":{}}],"created_at":"2026-12-18T18:59:01+00:00","updated_at":"2026-12-18T18:59:01+00:00"}
+E       assert 200 == 422
+E        +  where 200 = <Response [200]>.status_code
+
+tests/integration/api/test_catalog_rules.py:151: AssertionError
+_______________ test_strict_integer_types[event-serious-string] ________________
+
+reviewer = <tests.support.api.ApiClient object at 0x7adf7afaf0e0>
+seed_case = <function seed_case.<locals>.seed at 0x7adf7ad84670>
+db_path = PosixPath('/tmp/pytest-of-aya-elrhayour/pytest-60/service0/minicase.db')
+body = {'events': [{'term': 'X', 'serious': 'yes'}]}
+
+    @pytest.mark.parametrize(
+        "body",
+        [
+            pytest.param({"patient_age": True}, id="age-bool", marks=defect_marks("F-16")),
+            pytest.param({"reporter_type": "2"}, id="reporter-string", marks=defect_marks("F-16")),
+            pytest.param(
+                {"events": [{"term": "X", "serious": "yes"}]}, id="event-serious-string",
+                marks=defect_marks("F-16"),
+            ),
+        ],
+    )
+    def test_strict_integer_types(reviewer, seed_case, db_path, body):
+        case_id = seed_case()["case_id"]
+        row_before = case_row(db_path, case_id)
+        events_before = event_rows(db_path, case_id)
+        api_before = _get(reviewer, case_id)
+    
+        r = _patch(reviewer, case_id, body)
+>       assert r.status_code == 422, r.text
+E       AssertionError: {"case_id":"MC-0003","receipt_date":"2025-01-10","reporter_type":1,"patient_age":40,"confidence":{},"events":[{"record_id":5,"term":"Headache","serious":false,"onset_date":"2025-01-05","confidence":{}},{"record_id":6,"term":"Nausea","serious":true,"onset_date":"2025-01-06","confidence":{}},{"record_id":7,"term":"X","serious":true,"onset_date":null,"confidence":{"term":"Reviewed","serious":"Reviewed","onset_date":"Reviewed"}}],"created_at":"2026-12-18T18:59:01+00:00","updated_at":"2026-12-18T18:59:01+00:00"}
+E       assert 200 == 422
+E        +  where 200 = <Response [200]>.status_code
+
+tests/integration/api/test_catalog_rules.py:151: AssertionError
+=========================== short test summary info ============================
+FAILED tests/integration/api/test_catalog_rules.py::test_strict_integer_types[age-bool]
+FAILED tests/integration/api/test_catalog_rules.py::test_strict_integer_types[reporter-string]
+FAILED tests/integration/api/test_catalog_rules.py::test_strict_integer_types[event-serious-string]
+====================== 3 failed, 149 deselected in 1.27s =======================
+
+pytest exit code: 1

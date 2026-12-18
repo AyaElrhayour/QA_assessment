@@ -1,0 +1,75 @@
+commit: a860bf03d0e32fd6432143b771e22afa8a2c5320
+command: .venv/bin/python -m pytest --runxfail --finding F-13 -p no:cacheprovider -rA -v 
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python
+rootdir: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, playwright-0.10.0
+collecting ... collected 152 items / 150 deselected / 2 selected
+
+tests/e2e/test_ui_defects.py::test_failed_create_shows_error[chromium] FAILED [ 50%]
+tests/e2e/test_ui_defects.py::test_double_click_creates_one_case[chromium] FAILED [100%]
+
+=================================== FAILURES ===================================
+___________________ test_failed_create_shows_error[chromium] ___________________
+
+page = <Page url='http://127.0.0.1:55107/'>
+
+    @known_defect("F-13")
+    def test_failed_create_shows_error(page: Page):
+        rp = ReviewPage(page)
+        rp.goto()
+        rp.extract_report(load_document("doc-01"))
+        rp.select_role("Reader")
+        page.locator("#create-btn").click()
+>       expect(page.locator("#extract-result")).to_contain_text("failed")
+E       AssertionError: Locator expected to contain text 'failed'
+E       Actual value: 
+E             Receipt date: 2026-03-14 (High)
+E             Reporter: Physician (High)
+E             Age: 54 (High)
+E             Events found: 2 
+E       Call log:
+E         - Expect "to_contain_text" locator("#extract-result") with timeout 5000ms
+E         - waiting for locator("#extract-result")
+E           14 × locator resolved to <div id="extract-result" data-testid="extract-result">…</div>
+E              - unexpected value "
+E             Receipt date: 2026-03-14 (High)
+E             Reporter: Physician (High)
+E             Age: 54 (High)
+E             Events found: 2"
+E       
+E       Aria snapshot:
+E       - text: "Receipt date: 2026-03-14 (High) Reporter: Physician (High) Age: 54 (High) Events found: 2"
+
+tests/e2e/test_ui_defects.py:91: AssertionError
+_________________ test_double_click_creates_one_case[chromium] _________________
+
+page = <Page url='http://127.0.0.1:55107/'>
+reviewer = <tests.support.api.ApiClient object at 0x7cc0fa3a6900>
+
+    @known_defect("F-13")
+    def test_double_click_creates_one_case(page: Page, reviewer):
+        rp = ReviewPage(page)
+        rp.goto()
+        rp.extract_report(load_document("doc-01"))
+        before = len(reviewer.get("/cases").json())
+        posts = []
+        page.on("request", lambda req: posts.append(req.url)
+                if req.method == "POST" and req.url.split("?")[0].endswith("/cases") else None)
+        page.locator("#create-btn").dblclick()
+        expect(page.locator("#case-id")).not_to_be_empty()
+        page.wait_for_load_state("networkidle")
+>       assert len(posts) == 1
+E       AssertionError: assert 2 == 1
+E        +  where 2 = len(['http://127.0.0.1:55107/cases', 'http://127.0.0.1:55107/cases'])
+
+tests/e2e/test_ui_defects.py:106: AssertionError
+=========================== short test summary info ============================
+FAILED tests/e2e/test_ui_defects.py::test_failed_create_shows_error[chromium]
+FAILED tests/e2e/test_ui_defects.py::test_double_click_creates_one_case[chromium]
+====================== 2 failed, 150 deselected in 7.91s =======================
+
+pytest exit code: 1

@@ -1,0 +1,54 @@
+commit: a860bf03d0e32fd6432143b771e22afa8a2c5320
+command: .venv/bin/python -m pytest --runxfail --finding F-11 -p no:cacheprovider -rA -v 
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python
+rootdir: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, playwright-0.10.0
+collecting ... collected 152 items / 151 deselected / 1 selected
+
+tests/e2e/test_ui_defects.py::test_unknown_serious_not_saved_as_false[chromium] FAILED [100%]
+
+=================================== FAILURES ===================================
+______________ test_unknown_serious_not_saved_as_false[chromium] _______________
+
+page = <Page url='http://127.0.0.1:47823/'>
+reviewer = <tests.support.api.ApiClient object at 0x737f00836cf0>
+
+    @known_defect("F-11")
+    def test_unknown_serious_not_saved_as_false(page: Page, reviewer):
+        extraction = {"fields": {
+            "receipt_date": {"value": "2025-01-10", "confidence": "High"},
+            "reporter_type": {"value": 1, "label": "Physician", "confidence": "High"},
+            "patient_age": {"value": 40, "confidence": "High"},
+            "events": [{
+                "term": {"value": "Fall", "confidence": "High"},
+                "serious": {"value": None, "confidence": "Low"},
+                "onset_date": {"value": None, "confidence": "Low"},
+            }],
+        }}
+        created = reviewer.post("/cases", json={"extraction": extraction})
+        assert created.status_code == 201, created.text
+        case_id = created.json()["case_id"]
+        record_id = created.json()["events"][0]["record_id"]
+        assert created.json()["events"][0]["serious"] is None
+    
+        rp = ReviewPage(page)
+        rp.goto()
+        rp.open_case(case_id)
+        rp.edit_event(record_id, term="Fall from height")
+        status = rp.save()
+    
+        r = reviewer.get(f"/cases/{case_id}")
+        assert r.status_code == 200, r.text
+>       assert r.json()["events"][0]["serious"] is not False
+E       assert False is not False
+
+tests/e2e/test_ui_defects.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED tests/e2e/test_ui_defects.py::test_unknown_serious_not_saved_as_false[chromium]
+====================== 1 failed, 151 deselected in 2.04s =======================
+
+pytest exit code: 1

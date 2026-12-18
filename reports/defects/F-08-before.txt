@@ -1,0 +1,58 @@
+commit: a860bf03d0e32fd6432143b771e22afa8a2c5320
+command: .venv/bin/python -m pytest --runxfail --finding F-08 -p no:cacheprovider -rA -v 
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python
+rootdir: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, playwright-0.10.0
+collecting ... collected 152 items / 151 deselected / 1 selected
+
+tests/perf/test_concurrency.py::test_concurrent_creates_all_succeed FAILED [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_concurrent_creates_all_succeed ______________________
+
+base_url = 'http://127.0.0.1:40219'
+db_path = PosixPath('/tmp/pytest-of-aya-elrhayour/pytest-53/service0/minicase.db')
+extract = <function extract.<locals>.run at 0x7c0f5993ddd0>
+
+    @known_defect("F-08")
+    def test_concurrent_creates_all_succeed(base_url, db_path, extract):
+        extraction = extract(load_document("doc-01"))
+        before = case_count(db_path)
+    
+        def seed(_):
+            return requests.post(f"{base_url}/test-api/seed", json=DEFAULT_SEED,
+                                 headers=HEADERS, timeout=TIMEOUT)
+    
+        def create(_):
+            return requests.post(f"{base_url}/cases", json={"extraction": extraction},
+                                 headers=HEADERS, timeout=TIMEOUT)
+    
+        with ThreadPoolExecutor(max_workers=20) as pool:
+            futures = [pool.submit(seed, i) for i in range(20)]
+            futures += [pool.submit(create, i) for i in range(20)]
+            responses = [f.result() for f in futures]
+    
+        statuses = Counter(r.status_code for r in responses)
+>       assert statuses == {201: 40}, f"status counts: {dict(statuses)}"
+E       AssertionError: status counts: {201: 8, 500: 32}
+E       assert Counter({500: 32, 201: 8}) == {201: 40}
+E         
+E         Differing items:
+E         {201: 8} != {201: 40}
+E         Left contains 1 more item:
+E         {500: 32}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/perf/test_concurrency.py:41: AssertionError
+=========================== short test summary info ============================
+FAILED tests/perf/test_concurrency.py::test_concurrent_creates_all_succeed - ...
+====================== 1 failed, 151 deselected in 1.21s =======================
+
+pytest exit code: 1

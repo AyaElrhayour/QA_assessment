@@ -1,0 +1,63 @@
+commit: a860bf03d0e32fd6432143b771e22afa8a2c5320
+command: .venv/bin/python -m pytest --runxfail --finding F-06 -p no:cacheprovider -rA -v 
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python
+rootdir: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, playwright-0.10.0
+collecting ... collected 152 items / 150 deselected / 2 selected
+
+tests/integration/api/test_catalog_rules.py::test_patient_age_boundaries[120-200] FAILED [ 50%]
+tests/unit/test_validation.py::test_age_upper_boundary_accepts_120 FAILED [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_patient_age_boundaries[120-200] _____________________
+
+reviewer = <tests.support.api.ApiClient object at 0x706c1fbb2f90>
+seed_case = <function seed_case.<locals>.seed at 0x706c1f939d20>
+db_path = PosixPath('/tmp/pytest-of-aya-elrhayour/pytest-51/service0/minicase.db')
+age = 120, status = 200
+
+    @pytest.mark.parametrize(
+        "age,status",
+        [
+            (0, 200),
+            (-1, 422),
+            (121, 422),
+            pytest.param(120, 200, marks=defect_marks("F-06")),
+        ],
+    )
+    def test_patient_age_boundaries(reviewer, seed_case, db_path, age, status):
+        case_id = seed_case()["case_id"]
+        r = _patch(reviewer, case_id, {"patient_age": age})
+>       assert r.status_code == status, r.text
+E       AssertionError: {"errors":[{"field":"patient_age","message":"must be between 0 and 120"}]}
+E       assert 422 == 200
+E        +  where 422 = <Response [422]>.status_code
+
+tests/integration/api/test_catalog_rules.py:34: AssertionError
+_____________________ test_age_upper_boundary_accepts_120 ______________________
+
+    @known_defect("F-06")
+    def test_age_upper_boundary_accepts_120():
+>       assert case_errors(age=120) == []
+E       AssertionError: assert [{'field': 'p...n 0 and 120'}] == []
+E         
+E         Left contains one more item: {'field': 'patient_age', 'message': 'must be between 0 and 120'}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         - []
+E         + [
+E         +     {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/unit/test_validation.py:27: AssertionError
+=========================== short test summary info ============================
+FAILED tests/integration/api/test_catalog_rules.py::test_patient_age_boundaries[120-200]
+FAILED tests/unit/test_validation.py::test_age_upper_boundary_accepts_120 - A...
+====================== 2 failed, 150 deselected in 0.89s =======================
+
+pytest exit code: 1
