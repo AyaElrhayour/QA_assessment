@@ -7,6 +7,7 @@ from fastapi import Depends, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from . import cases, catalog, db, extractor
 from .auth import current_role, require_reviewer
@@ -36,6 +37,12 @@ async def request_error(_: Request, exc: RequestValidationError):
     for e in exc.errors():
         errors.append({"field": _field_path(e["loc"]), "message": e["msg"]})
     return JSONResponse(status_code=422, content={"errors": errors})
+
+
+@app.exception_handler(StarletteHTTPException)
+async def http_error(_: Request, exc: StarletteHTTPException):
+    errors = [{"field": None, "message": str(exc.detail)}]
+    return JSONResponse(status_code=exc.status_code, content={"errors": errors}, headers=exc.headers)
 
 
 def _field_path(loc) -> str | None:

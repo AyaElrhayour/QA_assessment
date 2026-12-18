@@ -4,7 +4,7 @@ import re
 
 from tests.support.api import DEFAULT_SEED, load_document
 from tests.support.contract import assert_matches_contract, assert_matches_schema
-from tests.support.defects import known_defect
+from tests.support.defects import fixed_defect
 
 
 def test_get_case_200(reviewer, seed_case):
@@ -75,7 +75,7 @@ def test_reader_extract_403(reader):
     assert_matches_contract(r, "/extract", "post", 403)
 
 
-@known_defect("F-17")
+@fixed_defect("F-17")
 def test_unknown_route_uses_errors_shape(reviewer):
     r = reviewer.get("/no-such-route")
     assert r.status_code == 404
