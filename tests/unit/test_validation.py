@@ -3,7 +3,7 @@ from datetime import date, timedelta
 import pytest
 
 from minicase.validation import _minus_years, check_case, check_event
-from tests.support.defects import known_defect
+from tests.support.defects import fixed_defect
 
 RECEIPT = date(2025, 1, 10)
 
@@ -22,7 +22,7 @@ def test_age_lower_boundary():
     assert [e["field"] for e in errors] == ["patient_age"]
 
 
-@known_defect("F-06")
+@fixed_defect("F-06")
 def test_age_upper_boundary_accepts_120():
     assert case_errors(age=120) == []
 

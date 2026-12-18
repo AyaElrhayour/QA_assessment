@@ -1,0 +1,21 @@
+commit: 9abb5ba9a5204c675894e59c2939ca1a74c499cc
+command: .venv/bin/python -m pytest --runxfail --finding F-06 -p no:cacheprovider -rA -v 
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python
+rootdir: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, playwright-0.10.0
+collecting ... collected 152 items / 150 deselected / 2 selected
+
+tests/integration/api/test_catalog_rules.py::test_patient_age_boundaries[120-200] PASSED [ 50%]
+tests/unit/test_validation.py::test_age_upper_boundary_accepts_120 PASSED [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/integration/api/test_catalog_rules.py::test_patient_age_boundaries[120-200]
+PASSED tests/unit/test_validation.py::test_age_upper_boundary_accepts_120
+====================== 2 passed, 150 deselected in 0.87s =======================
+
+pytest exit code: 0

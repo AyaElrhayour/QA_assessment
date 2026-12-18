@@ -25,7 +25,7 @@ def _get(reviewer, case_id):
         (0, 200),
         (-1, 422),
         (121, 422),
-        pytest.param(120, 200, marks=defect_marks("F-06")),
+        pytest.param(120, 200, marks=defect_marks("F-06", fixed=True)),
     ],
 )
 def test_patient_age_boundaries(reviewer, seed_case, db_path, age, status):

@@ -23,7 +23,7 @@ def check_case(receipt_date: date | None, reporter_type: int | None, patient_age
 
     if patient_age is not None:
         rules = catalog.field_rules("patient_age")
-        if patient_age < rules["min"] or patient_age >= rules["max"]:
+        if patient_age < rules["min"] or patient_age > rules["max"]:
             errors.append(_err("patient_age", f"must be between {rules['min']} and {rules['max']}"))
     return errors
 
