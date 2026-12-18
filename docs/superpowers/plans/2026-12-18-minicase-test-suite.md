@@ -1,5 +1,7 @@
 # MiniCase Test Suite and Defect Fixes Implementation Plan
 
+> **Historical record.** This is the plan the work was executed from. Later reviews changed some details (for example, `_plain` and its unit test were removed, and the markup test was renamed). The current state is described in `README.md` and `docs/FINDINGS.md`.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Build a multi-level test suite for the MiniCase starter. Every confirmed
