@@ -1,6 +1,6 @@
 # Risk map
 
-Four highest risks, from the design spec. Test IDs are relative to `tests/`. Observed result is from the final `scripts/run_checks.sh` run (`reports/RUN_SUMMARY.md`: 157 passed, 0 failed). Findings are in [FINDINGS.md](FINDINGS.md).
+Four highest risks, from the design spec. Test IDs are relative to `tests/`. Observed result is from the final `scripts/run_checks.sh` run (`reports/RUN_SUMMARY.md`: 159 passed, 0 failed). Findings are in [FINDINGS.md](FINDINGS.md).
 
 | # | Risk | Requirement | Test IDs | Level | Observed result |
 |---|---|---|---|---|---|

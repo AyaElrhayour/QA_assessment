@@ -1,7 +1,7 @@
 Name                         Stmts   Miss Branch BrPart  Cover   Missing
 ------------------------------------------------------------------------
 app/minicase/auth.py            15      0      6      0   100%
-app/minicase/cases.py          115      4     52      5    95%   87->89, 111, 123, 128, 189->200, 194
+app/minicase/cases.py          109      1     50      3    97%   87->89, 111, 178->189
 app/minicase/catalog.py         21      0      0      0   100%
 app/minicase/db.py              20      2      0      0    90%   49-50
 app/minicase/errors.py           9      0      0      0   100%
@@ -10,6 +10,6 @@ app/minicase/main.py            83      4     10      2    94%   65, 72, 111, 12
 app/minicase/models.py          39      1      4      1    95%   14
 app/minicase/validation.py      44      1     28      1    97%   40
 ------------------------------------------------------------------------
-TOTAL                          452     17    136     13    95%
+TOTAL                          446     14    134     11    96%
 
 1 empty file skipped.

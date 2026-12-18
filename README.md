@@ -94,7 +94,7 @@ Select one finding with `pytest --finding F-02`. Run known-defect tests as plain
 
 ### Coverage
 
-Backend statement and branch coverage of `app/minicase`, measured on the running service and the in-process unit tests: 95% (`reports/coverage/report.txt`). `fail_under` is 92. Frontend JavaScript (`web/`) is not measured; browser tests cover it without a line count. Coverage shows which lines ran, not what was asserted. F-02's code ran under passing tests while the defect was live. Use the risk map for that.
+Backend statement and branch coverage of `app/minicase`, measured on the running service and the in-process unit tests: 96% (`reports/coverage/report.txt`). `fail_under` is 92. Frontend JavaScript (`web/`) is not measured; browser tests cover it without a line count. Coverage shows which lines ran, not what was asserted. F-02's code ran under passing tests while the defect was live. Use the risk map for that.
 
 ### Evidence and documents
 

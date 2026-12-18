@@ -12,15 +12,16 @@ Gate: passed.
 | reporter_type | 1.000 | 1.000 | 1.000 | 1.000 - 1.000 |
 | patient_age | 0.889 | 0.889 | 0.889 | 0.889 - 0.889 |
 | events.term | 1.000 | 1.000 | 1.000 | 1.000 - 1.000 |
-| events.serious | 0.895 | 0.947 | 0.895 | 0.895 - 0.947 |
+| events.serious | 0.947 | 1.000 | 0.947 | 0.947 - 1.000 |
 | events.onset_date | 0.895 | 0.895 | 0.895 | 0.895 - 0.895 |
-| **pooled** | 0.942 | 0.953 | 0.942 | 0.942 - 0.953 |
+| **pooled** | 0.953 | 0.965 | 0.953 | 0.953 - 0.965 |
 
 Fields that vary between runs are the nondeterministic ones; the range is reported, not averaged away.
 
 ## Varying cells
 
-- doc-07 events.serious (Fall with hip fracture): run 1 missing, run 2 correct, run 3 missing
+- doc-03 events.serious (Shortness of breath): run 1 missing, run 2 correct, run 3 correct
+- doc-07 events.serious (Fall with hip fracture): run 1 correct, run 2 correct, run 3 missing
 
 ## High-confidence errors
 
@@ -38,6 +39,16 @@ CI gate: pooled score >= 81/86 = 0.9419 on every run.
 - Deterministic errors: doc-05 onset, doc-08 onset and doc-09 patient_age, all wrong.
 - Random: doc-03 and doc-07 `serious` is True (correct) or None (missing).
 - So the pooled score is in [81/86, 83/86] = [0.942, 0.965]. The lower bound holds on every run, so the gate is stable.
+
+## Matching rules
+
+- Normalization of terms: NFC, strip, collapse whitespace, casefold. Punctuation is kept.
+- Label events and predicted events are paired one-to-one by normalized term, irrespective of order.
+- Duplicates within one normalized term: both sides are sorted by the same key, (onset_date as an ISO string with None last, serious with None last), and then paired in that order.
+- An unmatched label event counts each of its non-null fields (term, serious, onset_date) as missing. An unmatched predicted event counts each of its non-null fields as extra. A null field on an unmatched event is both_absent.
+- Null on both sides is both_absent and is left out of the score.
+- Comparison is strict and typed: False, 0 and None are all different, and "1" is not 1.
+- The reporter is compared by codelist ID.
 
 ## Release threshold
 
