@@ -24,5 +24,14 @@ def assert_matches_contract(resp: requests.Response, path: str, method: str, sta
     if "$ref" in response:
         response = spec["components"]["responses"][response["$ref"].rsplit("/", 1)[-1]]
     schema = response["content"]["application/json"]["schema"]
-    built = {**schema, "components": spec["components"]}
-    validate(resp.json(), built, cls=OAS30Validator)
+    _validate(resp.json(), schema)
+
+
+def assert_matches_schema(body, schema_name: str) -> None:
+    """Validate a body against a named schema under components/schemas."""
+    _validate(body, {"$ref": f"#/components/schemas/{schema_name}"})
+
+
+def _validate(body, schema: dict) -> None:
+    built = {**schema, "components": _spec()["components"]}
+    validate(body, built, cls=OAS30Validator)
