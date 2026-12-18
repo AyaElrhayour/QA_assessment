@@ -1,0 +1,203 @@
+commit: c80a5228de3dc1a0851ab1e2210974bb2ea7465c (c80a522, the commit before the F-16 fix)
+note: test files tests/integration/api/test_catalog_rules.py and test_create_case.py are copied from 9a6736c (the fix commit)
+command: .venv/bin/python -m pytest --runxfail -p no:cacheprovider -rA -v -k "strict_date_types or receipt-int"
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python
+rootdir: /tmp/claude-1000/s/635146104138/scratchpad/wt-f16b
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, playwright-0.10.0
+collecting ... collected 157 items / 152 deselected / 5 selected
+
+tests/integration/api/test_catalog_rules.py::test_strict_date_types[receipt-int] FAILED [ 20%]
+tests/integration/api/test_catalog_rules.py::test_strict_date_types[receipt-numeric-string] FAILED [ 40%]
+tests/integration/api/test_catalog_rules.py::test_strict_date_types[receipt-datetime] FAILED [ 60%]
+tests/integration/api/test_catalog_rules.py::test_strict_date_types[onset-datetime] FAILED [ 80%]
+tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[receipt-int] FAILED [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_strict_date_types[receipt-int] ______________________
+
+reviewer = <tests.support.api.ApiClient object at 0x714a37eaae40>
+seed_case = <function seed_case.<locals>.seed at 0x714a37d11170>
+db_path = PosixPath('/tmp/pytest-of-aya-elrhayour/pytest-158/service0/minicase.db')
+body = {'receipt_date': 0}
+
+    @pytest.mark.parametrize(
+        "body",
+        [
+            pytest.param({"receipt_date": 0}, id="receipt-int", marks=defect_marks("F-16", fixed=True)),
+            pytest.param({"receipt_date": "0"}, id="receipt-numeric-string", marks=defect_marks("F-16", fixed=True)),
+            pytest.param(
+                {"receipt_date": "2025-01-09T00:00:00"}, id="receipt-datetime", marks=defect_marks("F-16", fixed=True),
+            ),
+            pytest.param(
+                {"events": [{"term": "X", "serious": False, "onset_date": "2025-01-05T00:00:00"}]},
+                id="onset-datetime",
+                marks=defect_marks("F-16", fixed=True),
+            ),
+        ],
+    )
+    def test_strict_date_types(reviewer, seed_case, db_path, body):
+        case_id = seed_case()["case_id"]
+        row_before = case_row(db_path, case_id)
+        events_before = event_rows(db_path, case_id)
+        api_before = _get(reviewer, case_id)
+    
+        r = _patch(reviewer, case_id, body)
+>       assert r.status_code == 422, r.text
+E       AssertionError: {"case_id":"MC-0001","receipt_date":"1970-01-01","reporter_type":1,"patient_age":40,"confidence":{"receipt_date":"Reviewed"},"events":[{"record_id":1,"term":"Headache","serious":false,"onset_date":"2025-01-05","confidence":{}},{"record_id":2,"term":"Nausea","serious":true,"onset_date":"2025-01-06","confidence":{}}],"created_at":"2026-12-18T21:32:54+00:00","updated_at":"2026-12-18T21:32:54+00:00"}
+E       assert 200 == 422
+E        +  where 200 = <Response [200]>.status_code
+
+tests/integration/api/test_catalog_rules.py:180: AssertionError
+________________ test_strict_date_types[receipt-numeric-string] ________________
+
+reviewer = <tests.support.api.ApiClient object at 0x714a37eaae40>
+seed_case = <function seed_case.<locals>.seed at 0x714a37c8b7f0>
+db_path = PosixPath('/tmp/pytest-of-aya-elrhayour/pytest-158/service0/minicase.db')
+body = {'receipt_date': '0'}
+
+    @pytest.mark.parametrize(
+        "body",
+        [
+            pytest.param({"receipt_date": 0}, id="receipt-int", marks=defect_marks("F-16", fixed=True)),
+            pytest.param({"receipt_date": "0"}, id="receipt-numeric-string", marks=defect_marks("F-16", fixed=True)),
+            pytest.param(
+                {"receipt_date": "2025-01-09T00:00:00"}, id="receipt-datetime", marks=defect_marks("F-16", fixed=True),
+            ),
+            pytest.param(
+                {"events": [{"term": "X", "serious": False, "onset_date": "2025-01-05T00:00:00"}]},
+                id="onset-datetime",
+                marks=defect_marks("F-16", fixed=True),
+            ),
+        ],
+    )
+    def test_strict_date_types(reviewer, seed_case, db_path, body):
+        case_id = seed_case()["case_id"]
+        row_before = case_row(db_path, case_id)
+        events_before = event_rows(db_path, case_id)
+        api_before = _get(reviewer, case_id)
+    
+        r = _patch(reviewer, case_id, body)
+>       assert r.status_code == 422, r.text
+E       AssertionError: {"case_id":"MC-0002","receipt_date":"1970-01-01","reporter_type":1,"patient_age":40,"confidence":{"receipt_date":"Reviewed"},"events":[{"record_id":3,"term":"Headache","serious":false,"onset_date":"2025-01-05","confidence":{}},{"record_id":4,"term":"Nausea","serious":true,"onset_date":"2025-01-06","confidence":{}}],"created_at":"2026-12-18T21:32:54+00:00","updated_at":"2026-12-18T21:32:54+00:00"}
+E       assert 200 == 422
+E        +  where 200 = <Response [200]>.status_code
+
+tests/integration/api/test_catalog_rules.py:180: AssertionError
+___________________ test_strict_date_types[receipt-datetime] ___________________
+
+reviewer = <tests.support.api.ApiClient object at 0x714a37eaae40>
+seed_case = <function seed_case.<locals>.seed at 0x714a37c8b480>
+db_path = PosixPath('/tmp/pytest-of-aya-elrhayour/pytest-158/service0/minicase.db')
+body = {'receipt_date': '2025-01-09T00:00:00'}
+
+    @pytest.mark.parametrize(
+        "body",
+        [
+            pytest.param({"receipt_date": 0}, id="receipt-int", marks=defect_marks("F-16", fixed=True)),
+            pytest.param({"receipt_date": "0"}, id="receipt-numeric-string", marks=defect_marks("F-16", fixed=True)),
+            pytest.param(
+                {"receipt_date": "2025-01-09T00:00:00"}, id="receipt-datetime", marks=defect_marks("F-16", fixed=True),
+            ),
+            pytest.param(
+                {"events": [{"term": "X", "serious": False, "onset_date": "2025-01-05T00:00:00"}]},
+                id="onset-datetime",
+                marks=defect_marks("F-16", fixed=True),
+            ),
+        ],
+    )
+    def test_strict_date_types(reviewer, seed_case, db_path, body):
+        case_id = seed_case()["case_id"]
+        row_before = case_row(db_path, case_id)
+        events_before = event_rows(db_path, case_id)
+        api_before = _get(reviewer, case_id)
+    
+        r = _patch(reviewer, case_id, body)
+>       assert r.status_code == 422, r.text
+E       AssertionError: {"case_id":"MC-0003","receipt_date":"2025-01-09","reporter_type":1,"patient_age":40,"confidence":{"receipt_date":"Reviewed"},"events":[{"record_id":5,"term":"Headache","serious":false,"onset_date":"2025-01-05","confidence":{}},{"record_id":6,"term":"Nausea","serious":true,"onset_date":"2025-01-06","confidence":{}}],"created_at":"2026-12-18T21:32:54+00:00","updated_at":"2026-12-18T21:32:54+00:00"}
+E       assert 200 == 422
+E        +  where 200 = <Response [200]>.status_code
+
+tests/integration/api/test_catalog_rules.py:180: AssertionError
+____________________ test_strict_date_types[onset-datetime] ____________________
+
+reviewer = <tests.support.api.ApiClient object at 0x714a37eaae40>
+seed_case = <function seed_case.<locals>.seed at 0x714a37c8b950>
+db_path = PosixPath('/tmp/pytest-of-aya-elrhayour/pytest-158/service0/minicase.db')
+body = {'events': [{'term': 'X', 'serious': False, 'onset_date': '2025-01-05T00:00:00'}]}
+
+    @pytest.mark.parametrize(
+        "body",
+        [
+            pytest.param({"receipt_date": 0}, id="receipt-int", marks=defect_marks("F-16", fixed=True)),
+            pytest.param({"receipt_date": "0"}, id="receipt-numeric-string", marks=defect_marks("F-16", fixed=True)),
+            pytest.param(
+                {"receipt_date": "2025-01-09T00:00:00"}, id="receipt-datetime", marks=defect_marks("F-16", fixed=True),
+            ),
+            pytest.param(
+                {"events": [{"term": "X", "serious": False, "onset_date": "2025-01-05T00:00:00"}]},
+                id="onset-datetime",
+                marks=defect_marks("F-16", fixed=True),
+            ),
+        ],
+    )
+    def test_strict_date_types(reviewer, seed_case, db_path, body):
+        case_id = seed_case()["case_id"]
+        row_before = case_row(db_path, case_id)
+        events_before = event_rows(db_path, case_id)
+        api_before = _get(reviewer, case_id)
+    
+        r = _patch(reviewer, case_id, body)
+>       assert r.status_code == 422, r.text
+E       AssertionError: {"case_id":"MC-0004","receipt_date":"2025-01-10","reporter_type":1,"patient_age":40,"confidence":{},"events":[{"record_id":7,"term":"Headache","serious":false,"onset_date":"2025-01-05","confidence":{}},{"record_id":8,"term":"Nausea","serious":true,"onset_date":"2025-01-06","confidence":{}},{"record_id":9,"term":"X","serious":false,"onset_date":"2025-01-05","confidence":{"term":"Reviewed","serious":"Reviewed","onset_date":"Reviewed"}}],"created_at":"2026-12-18T21:32:54+00:00","updated_at":"2026-12-18T21:32:54+00:00"}
+E       assert 200 == 422
+E        +  where 200 = <Response [200]>.status_code
+
+tests/integration/api/test_catalog_rules.py:180: AssertionError
+____ test_invalid_supplied_value_rejected_and_no_case_created[receipt-int] _____
+
+reviewer = <tests.support.api.ApiClient object at 0x714a37eaae40>
+db_path = PosixPath('/tmp/pytest-of-aya-elrhayour/pytest-158/service0/minicase.db')
+fields = {'receipt_date': {'value': 0, 'confidence': 'High'}}
+
+    @pytest.mark.parametrize(
+        "fields",
+        [
+            pytest.param({"receipt_date": {"value": "2999-01-01", "confidence": "High"}}, marks=F09, id="future-receipt"),
+            pytest.param({"patient_age": {"value": 121, "confidence": "High"}}, marks=F09, id="age-121"),
+            pytest.param({"reporter_type": {"value": 6, "label": None, "confidence": "High"}}, marks=F09, id="reporter-6"),
+            pytest.param({"events": [event(term="x" * 256)]}, marks=F09, id="term-256"),
+            pytest.param({"receipt_date": {"value": "<img src=x>", "confidence": "High"}}, marks=F09, id="html-receipt"),
+            pytest.param({"patient_age": {"value": "fifty", "confidence": "High"}}, marks=F09, id="age-string"),
+            pytest.param({"patient_age": {"value": 40, "confidence": "Bogus"}}, marks=F09, id="bogus-confidence"),
+            pytest.param(
+                {"receipt_date": {"value": 0, "confidence": "High"}}, marks=defect_marks("F-16", fixed=True), id="receipt-int",
+            ),
+        ],
+    )
+    def test_invalid_supplied_value_rejected_and_no_case_created(reviewer, db_path, fields):
+        before = case_count(db_path)
+        r = _create(reviewer, {"extraction": extraction(**fields)})
+>       assert_matches_contract(r, "/cases", "post", 422)
+
+tests/integration/api/test_create_case.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <Response [201]>, path = '/cases', method = 'post', status = 422
+
+    def assert_matches_contract(resp: requests.Response, path: str, method: str, status: int) -> None:
+>       assert resp.status_code == status, f"expected {status}, got {resp.status_code}: {resp.text}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: expected 422, got 201: {"case_id":"MC-0005","receipt_date":"1970-01-01","reporter_type":null,"patient_age":null,"confidence":{"receipt_date":"High","reporter_type":"Low","patient_age":"Low"},"events":[],"created_at":"2026-12-18T21:32:54+00:00","updated_at":"2026-12-18T21:32:54+00:00"}
+
+tests/support/contract.py:19: AssertionError
+=========================== short test summary info ============================
+FAILED tests/integration/api/test_catalog_rules.py::test_strict_date_types[receipt-int]
+FAILED tests/integration/api/test_catalog_rules.py::test_strict_date_types[receipt-numeric-string]
+FAILED tests/integration/api/test_catalog_rules.py::test_strict_date_types[receipt-datetime]
+FAILED tests/integration/api/test_catalog_rules.py::test_strict_date_types[onset-datetime]
+FAILED tests/integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[receipt-int]
+====================== 5 failed, 152 deselected in 1.37s =======================

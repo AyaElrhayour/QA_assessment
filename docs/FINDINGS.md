@@ -214,7 +214,7 @@ Test IDs come from `pytest --collect-only -q`. Run one finding with `pytest --fi
 - Source requirement: openapi.yaml schemas
 - Tests: `integration/api/test_catalog_rules.py::test_strict_integer_types[age-bool]`, `integration/api/test_catalog_rules.py::test_strict_integer_types[reporter-string]`, `integration/api/test_catalog_rules.py::test_strict_integer_types[event-serious-string]`, `integration/api/test_catalog_rules.py::test_strict_date_types[receipt-int]`, `integration/api/test_catalog_rules.py::test_strict_date_types[receipt-numeric-string]`, `integration/api/test_catalog_rules.py::test_strict_date_types[receipt-datetime]`, `integration/api/test_catalog_rules.py::test_strict_date_types[onset-datetime]`, `integration/api/test_create_case.py::test_invalid_supplied_value_rejected_and_no_case_created[receipt-int]`
 - Status: fixed in 9a6736c
-- Captures: [before](../reports/defects/F-16-before.txt) (predates the date params, which were shown failing on the pre-fix models.py; see the commit), [after](../reports/defects/F-16-after.txt)
+- Captures: [before](../reports/defects/F-16-before.txt) (predates the date params), [dates before](../reports/defects/F-16-dates-before.txt) (the 5 date params failing at c80a522, 200/201 instead of 422, run with the test files from 9a6736c), [after](../reports/defects/F-16-after.txt)
 
 ## F-17
 
