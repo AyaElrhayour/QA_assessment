@@ -1,0 +1,11 @@
+[run]
+branch = True
+source = app/minicase
+parallel = True
+sigterm = True
+data_file = reports/coverage/.coverage
+
+[report]
+show_missing = True
+skip_empty = True
+fail_under = 0
