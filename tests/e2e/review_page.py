@@ -14,12 +14,14 @@ class ReviewPage:
     def select_role(self, label: str):
         self.page.locator("#role").select_option(label=label)
 
-    def create_from_report(self, text: str) -> str:
+    def extract_report(self, text: str):
         self.page.locator("#report-text").fill(text)
         self.page.locator("#extract-btn").click()
-        create = self.page.locator("#create-btn")
-        expect(create).to_be_enabled()
-        create.click()
+        expect(self.page.locator("#create-btn")).to_be_enabled()
+
+    def create_from_report(self, text: str) -> str:
+        self.extract_report(text)
+        self.page.locator("#create-btn").click()
         case_id = self.page.locator("#case-id")
         expect(case_id).not_to_be_empty()
         return case_id.inner_text()
