@@ -7,7 +7,7 @@ import requests
 
 from tests.support.api import DEFAULT_SEED, REVIEWER_TOKEN, load_document
 from tests.support.db import case_count, case_row
-from tests.support.defects import known_defect
+from tests.support.defects import fixed_defect
 
 HEADERS = {"Authorization": f"Bearer {REVIEWER_TOKEN}"}
 TIMEOUT = 30
@@ -19,7 +19,7 @@ def _run(fn, jobs):
         return list(pool.map(fn, jobs))
 
 
-@known_defect("F-08")
+@fixed_defect("F-08")
 def test_concurrent_creates_all_succeed(base_url, db_path, extract):
     extraction = extract(load_document("doc-01"))
     before = case_count(db_path)

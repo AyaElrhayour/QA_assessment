@@ -1,0 +1,19 @@
+commit: 3f40202060ebbb81b095b0eb84747080b3e1468f
+command: .venv/bin/python -m pytest --runxfail --finding F-08 -p no:cacheprovider -rA -v 
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase/.venv/bin/python
+rootdir: /home/aya-elrhayour/SDET-Assessment/MiniCase-SDET-Candidate/MiniCase
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, playwright-0.10.0
+collecting ... collected 157 items / 156 deselected / 1 selected
+
+tests/perf/test_concurrency.py::test_concurrent_creates_all_succeed PASSED [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/perf/test_concurrency.py::test_concurrent_creates_all_succeed
+====================== 1 passed, 156 deselected in 1.30s =======================
+
+pytest exit code: 0

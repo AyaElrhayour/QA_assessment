@@ -16,8 +16,10 @@ def _now() -> str:
 
 
 def _next_case_id(conn: sqlite3.Connection) -> str:
-    count = conn.execute("SELECT COUNT(*) FROM cases").fetchone()[0]
-    return f"MC-{count + 1:04d}"
+    n = conn.execute(
+        "SELECT COALESCE(MAX(CAST(substr(case_id, 4) AS INTEGER)), 0) + 1 FROM cases"
+    ).fetchone()[0]
+    return f"MC-{n:04d}"
 
 
 def _iso(day: date | None) -> str | None:
@@ -82,6 +84,8 @@ def get_case(conn: sqlite3.Connection, case_id: str) -> dict:
 # ---------- create ----------
 
 def _insert_case(conn, receipt_date, reporter_type, patient_age, confidence: dict) -> str:
+    if not conn.in_transaction:
+        conn.execute("BEGIN IMMEDIATE")
     case_id = _next_case_id(conn)
     now = _now()
     conn.execute(
