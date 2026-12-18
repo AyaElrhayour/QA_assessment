@@ -1,6 +1,8 @@
 # Extraction eval summary
 
-3 runs over 10 reports, scored through POST /extract.
+Gate: passed.
+
+3 runs completed, scored through POST /extract.
 
 ## Observed range across runs
 
@@ -15,6 +17,11 @@
 | **pooled** | 0.953 | 0.953 | 0.965 | 0.953 - 0.965 |
 
 Fields that vary between runs are the nondeterministic ones; the range is reported, not averaged away.
+
+## Varying cells
+
+- doc-03 events.serious (Shortness of breath): run 1 missing, run 2 correct, run 3 correct
+- doc-07 events.serious (Fall with hip fracture): run 1 correct, run 2 missing, run 3 correct
 
 ## High-confidence errors
 

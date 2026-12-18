@@ -11,9 +11,10 @@ Floor derivation (pooled score over all ten reports, three runs):
 """
 
 POOLED_FLOOR = 81 / 86
+EXPECTED_REPORTS = 10
 
 
-def check_gate(run_summaries: list[dict], expected_reports: int = 10) -> list[str]:
+def check_gate(run_summaries: list[dict], expected_reports: int = EXPECTED_REPORTS) -> list[str]:
     failures: list[str] = []
     if not run_summaries:
         return ["no runs were provided"]

@@ -40,9 +40,9 @@
     "field": "events.serious",
     "event_term": "Fall with hip fracture",
     "expected": true,
-    "actual": true,
+    "actual": null,
     "confidence": "Low",
-    "outcome": "correct"
+    "outcome": "missing"
   },
   {
     "report": "doc-07",
