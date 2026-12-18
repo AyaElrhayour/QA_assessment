@@ -119,16 +119,35 @@ only; delete + add) shows what the fix preserves.
 tests/
   conftest.py          service fixture, API clients, seed factory, read-only DB helper
   support/             launcher, OpenAPI validator, known_defect("F-xx") marker helper
-  api/                 contract, rules/boundaries, roles, create-from-extraction, patch semantics
-  storage/             SQLite read-only vs fresh API read
-  ui/                  Playwright reviewer workflow
-  eval/                deterministic unit tests of the scoring code (synthetic fixtures)
+  unit/                pure functions, in-process, no server (validation, catalog, cases helpers, eval scoring)
+  integration/
+    api/               contract, rules/boundaries, create-from-extraction, patch semantics
+    storage/           SQLite read-only vs fresh API read; cases.py against a temp DB
+  security/            auth (401), roles (403), stored-markup rendering
+  e2e/                 Playwright reviewer workflow
+  perf/                concurrency correctness and a latency smoke budget
 eval/                  scoring.py, matching.py, run_eval.py (CLI)
-reports/               eval runs and summaries, defect before/after output (committed)
+reports/               eval runs and summaries, defect before/after output, coverage (committed)
 docs/                  FINDINGS.md, DEFECT-F-02.md, RISK_MAP.md, this spec
 scripts/run_checks.sh  the one command
 .github/workflows/ci.yml
 ```
+
+**Test levels** (each directory also gets a pytest marker of the same name, so
+`pytest -m unit` etc. work; all levels are required gates).
+
+| Level | Runs against | Purpose |
+|---|---|---|
+| unit | functions imported in-process | exact rule boundaries (`check_case`, `check_event`, `_minus_years`), reporter mapping, eval matching/scoring on synthetic fixtures; fast, no I/O |
+| integration | running service + its SQLite file; `cases.py` with a temp DB connection | API behaviour, contract, stored values; F-02 and F-04 also asserted directly on `update_case` so the defect is caught below the HTTP layer |
+| security | running service and browser | 401 for missing/invalid token, 403 for every reviewer-only operation as Reader, nothing changed after a denied write, stored markup renders as text (F-12) |
+| e2e | Chromium via Playwright against the running service | the reviewer workflow UI-01..UI-08 |
+| perf | running service, threads from the test | concurrency correctness: 20 concurrent creates and 20 concurrent edits on different cases all succeed with unique IDs and no lost writes (F-08); latency smoke: p95 of 100 sequential `GET /cases/{id}` under 500 ms (localhost is ~10 ms, so the margin keeps CI stable). No heavy load or soak tests (brief: no extra points). |
+| regression | the tests above marked `known_defect("F-xx")` | one per finding; before/after evidence |
+| eval | the real `POST /extract` | extractor quality over 3 runs (section 7) |
+
+Out of scope, listed in the README as next checks: cross-browser runs, accessibility audit,
+mutation testing.
 
 **Isolation.** One service and one temp DB per pytest session. Every test creates its own
 cases through `/test-api/seed` or the page and identifies them by the returned `case_id`
@@ -233,7 +252,8 @@ null. The test asserts the stored value is never silently `false`.
 
 The launcher starts the service as `coverage run --branch --source=app/minicase -m uvicorn ...`
 with `sigterm = true`, so data is written when the fixture stops the server. Both pytest
-and the eval launch the service under coverage; their data files are combined. Then
+and the eval launch the service under coverage, and the unit tests run in-process under
+`pytest-cov`; all data files are combined. Then
 `coverage report --fail-under=N` and an HTML report go to `reports/coverage/`.
 N is set after the first full measured run, a few points below the observed total
 (expected around 90), and the README records the measured value, the threshold and any
@@ -245,7 +265,7 @@ while the defect was live), so the risk map remains the primary evidence.
 ## 9. One command, CI, gates
 
 - `scripts/run_checks.sh`:
-  1. runs pytest (api, storage, ui, eval unit tests) with a JUnit XML report;
+  1. runs pytest (unit, integration, security, e2e, perf) with a JUnit XML report;
   2. runs the eval;
   3. combines coverage and applies the `--fail-under` gate;
   4. writes a short Markdown summary.
