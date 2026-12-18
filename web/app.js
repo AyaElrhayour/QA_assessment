@@ -78,7 +78,7 @@ function eventRow(ev) {
   tr.dataset.recordId = ev.record_id ?? "";
   const conf = ev.confidence ? Object.values(ev.confidence).includes("Low") ? "Low" : (ev.confidence.term || "") : "";
   tr.innerHTML = `
-    <td><input type="text" aria-label="Reported Term" maxlength="500"></td>
+    <td><input type="text" aria-label="Reported Term" maxlength="255"></td>
     <td><input type="checkbox" aria-label="Serious"></td>
     <td><input type="date" aria-label="Onset Date"></td>
     <td><span class="conf ${conf}">${conf}</span></td>
